@@ -9,7 +9,7 @@ const groups = chapters.map(chapter => ({
     .map(({ id, data: { title, summary, source } }) => ({ id, title, terms: `${title} ${summary} ${source} ${chapter.title} ${chapter.focus}`.toLowerCase() })),
 }));
 ---
-<Base title="课件例题" current="problems">
+<Base title="课件例题" current="problems" dictionaryInPage>
   <div class="shell home">
     <ProblemIndex client:load groups={groups} />
   </div>

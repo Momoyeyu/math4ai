@@ -13,11 +13,7 @@ basics: [linear-algebra, derivatives]
 
 ## 解题过程
 
-当 $n < d$ 时，$\boldsymbol{X}$ 的行数大于列数，方程组 $\boldsymbol{X}^{\top}\boldsymbol{w} = \boldsymbol{y}$ 中方程有 $n$ 个、未知数有 $d$ 个，方程少于未知数。由线性方程组理论：若 $\boldsymbol{X}$ **列满秩**，即 $\operatorname{rank}(\boldsymbol{X}) = n$、$\boldsymbol{X}^{\top}$ 行满秩，则 $\boldsymbol{X}^{\top}\boldsymbol{w} = \boldsymbol{y}$ 的解**存在但不唯一**——有无穷多个线性函数都能**完美**拟合这些点，因为欠定系统的解空间有 $d - n$ 个自由度。
-
-> **❓ 无穷多个完美解中，选哪一个**
-
-受 $L_2$ 正则化"鼓励参数在原点附近"这一想法的启发，一个自然的选择是：**选欧氏范数最小的那个**。这是在当前参数坐标下的一种选择准则；特征缩放会改变它，最小范数本身不保证对数据扰动最稳定。即求解
+$X^\top$ 行满秩，故 $X^\top w=y$ 可解，且有 $d-n$ 个自由变量。为选出最小范数解，令
 
 $$
 \begin{aligned}

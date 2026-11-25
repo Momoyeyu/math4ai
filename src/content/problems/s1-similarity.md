@@ -43,7 +43,7 @@ Bv=\lambda v
 \iff \det(B-\lambda I)=0.
 \end{aligned}
 $$
-只在对角线上减去 $\lambda$：
+代入 $B$ 和单位矩阵 $I$：
 $$
 B-\lambda I=\begin{bmatrix}
 3-\lambda & 2 & -2\\

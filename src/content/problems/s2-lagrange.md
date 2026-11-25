@@ -13,30 +13,13 @@ basics: [derivatives, linear-algebra]
 
 ## 解题过程
 
-**例**：求解约束极值问题
-
-$$
-\begin{aligned}
-\min_{x,y} \; f = x^2 + 2y^2 \\
-\text{s.t.}\quad x + y = 1.
-\end{aligned}
-$$
-
-**解**：先判断问题类型。
-
-**（1）目标函数凸性**：$f$ 的 Hessian 矩阵为
+先检查凸性。目标的 Hessian 矩阵为
 
 $$
 \nabla^2 f = \begin{bmatrix} \frac{\partial^2 f}{\partial x^2} & \frac{\partial^2 f}{\partial x\,\partial y} \\[4pt] \frac{\partial^2 f}{\partial y\,\partial x} & \frac{\partial^2 f}{\partial y^2} \end{bmatrix} = \begin{bmatrix} 2 & 0 \\ 0 & 4 \end{bmatrix},
 $$
 
-对角元全正，是正定矩阵 $\Rightarrow$ $f$ 是严格凸函数。
-
-**（2）可行域凸性**：约束 $x + y = 1$ 是线性等式约束，可行域是一条直线，即仿射子空间，为凸集。
-
-因此满足约束及拉格朗日驻点条件的解就是全局最优解；严格凸性进一步保证唯一。
-
-**构造拉格朗日函数**：
+它是正定矩阵，故目标严格凸。可行域是一条直线，也是凸集，满足驻点条件的可行解就是唯一全局最优解。构造拉格朗日函数：
 
 $$
 \mathcal{L}(x, y, \lambda) = x^2 + 2y^2 + \lambda(x + y - 1).

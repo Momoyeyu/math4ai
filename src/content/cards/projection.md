@@ -1,6 +1,11 @@
 ---
 title: 正交投影
-aliases: [施密特, Gram-Schmidt, 投影系数]
+aliases: [投影系数, 正交投影定理, 投影定理]
+category: linear-algebra
+summary: 投影是直线或子空间中离原向量最近的点。原向量减去投影，得到与该空间垂直的残差。
+formula: |-
+  \operatorname{proj}_u x=\frac{u^\top x}{u^\top u}u
+source: S1 · PDF 第 22–30 页
 ---
 
 投影到非零向量 $u$ 所在的直线，结果要形如 $cu$，残差 $x-cu$ 要与 $u$ 垂直：

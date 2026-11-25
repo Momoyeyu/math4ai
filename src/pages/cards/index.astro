@@ -2,13 +2,70 @@
 import Base from '../../layouts/Base.astro';
 import { getKnowledgeCards } from '../../lib/catalog';
 import { cardHref } from '../../lib/knowledge-links';
+
 const cards = await getKnowledgeCards();
+const categories = [
+  ['linear-algebra', '线性代数'],
+  ['calculus', '高等数学'],
+  ['probability', '概率与统计'],
+  ['optimization', '优化方法'],
+] as const;
 ---
-<Base title="知识卡片" current="cards">
-  <div class="shell common">
-    <h1>知识卡片</h1>
-    <ul class="problem-list basic-list">
-      {cards.map(({ id, data }) => <li><a href={cardHref(id)}>{data.title}</a></li>)}
-    </ul>
+<Base title="词典" current="cards">
+  <div class="shell common" data-dictionary>
+    <header class="page-toolbar dictionary-toolbar">
+      <h1>词典</h1>
+      <input type="search" aria-label="搜索词条" placeholder="搜索词条" data-dictionary-search />
+    </header>
+    <p class="empty" data-dictionary-empty role="status" hidden>没有匹配的词条</p>
+    {categories.map(([category, label]) => (
+      <section class="dictionary-section" data-dictionary-group>
+        <h2>{label}</h2>
+        <ul class="problem-list">
+          {cards.filter(({ data }) => data.category === category).map(({ id, data }) => (
+            <li data-dictionary-term={[data.title, ...data.aliases].join(' ').toLowerCase()}>
+              <a href={cardHref(id)}>{data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 </Base>
+
+<script>
+  const dictionary = document.querySelector('[data-dictionary]');
+  const search = dictionary?.querySelector<HTMLInputElement>('[data-dictionary-search]');
+  const empty = dictionary?.querySelector<HTMLElement>('[data-dictionary-empty]');
+  if (dictionary && search && empty) {
+    const groups = [...dictionary.querySelectorAll<HTMLElement>('[data-dictionary-group]')]
+      .map(element => ({ element, items: [...element.querySelectorAll<HTMLElement>('[data-dictionary-term]')] }));
+
+    function filter(raw: string) {
+      const words = raw.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let hasMatch = false;
+      for (const { element, items } of groups) {
+        let hasVisibleItem = false;
+        for (const item of items) {
+          const terms = item.dataset.dictionaryTerm ?? '';
+          item.hidden = !words.every(word => terms.includes(word));
+          hasVisibleItem ||= !item.hidden;
+        }
+        element.hidden = !hasVisibleItem;
+        hasMatch ||= hasVisibleItem;
+      }
+      if (empty) empty.hidden = hasMatch;
+    }
+
+    search.addEventListener('input', () => filter(search.value));
+    filter(search.value);
+  }
+</script>
+
+<style>
+  .dictionary-toolbar { margin-bottom: .85rem; }
+  .dictionary-toolbar h1 { margin: 0; }
+  .dictionary-toolbar input { width: min(100%, 18rem); }
+  .dictionary-section + .dictionary-section { margin-top: 1.15rem; }
+  .dictionary-section h2 { margin-bottom: .4rem; font-size: 1rem; }
+</style>

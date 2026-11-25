@@ -1,15 +1,17 @@
 ---
-import { render } from 'astro:content';
+import katex from 'katex';
 import { getKnowledgeCards } from '../lib/catalog';
-import { linkKnowledgeTerms } from '../lib/knowledge-links';
+import { cardHref, linkKnowledgeTerms } from '../lib/knowledge-links';
 
 const [source, cards] = await Promise.all([Astro.slots.render('default'), getKnowledgeCards()]);
 const { markup, matchedIds } = linkKnowledgeTerms(source, cards);
-const usedCards = await Promise.all(cards.filter(card => matchedIds.has(card.id)).map(async card => ({
-  id: card.id,
-  title: card.data.title,
-  Content: (await render(card)).Content,
-})));
+const usedCards = cards.filter(card => matchedIds.has(card.id)).map(({ id, data }) => ({
+  id,
+  href: cardHref(id),
+  title: data.title,
+  summary: data.summary,
+  formula: data.formula ? katex.renderToString(data.formula, { displayMode: true }) : undefined,
+}));
 ---
 <knowledge-article>
   <div class="rich-text" set:html={markup} />
@@ -21,10 +23,14 @@ const usedCards = await Promise.all(cards.filter(card => matchedIds.has(card.id)
           <form method="dialog"><button type="submit" aria-label="关闭知识卡片" autofocus>×</button></form>
         </header>
         <div class="rich-text knowledge-body" data-card-body></div>
+        <footer><a data-card-detail>查看详情 <span aria-hidden="true">→</span></a></footer>
       </div>
     </dialog>
-    {usedCards.map(({ id, title, Content }) => (
-      <template data-card-id={id} data-card-title={title}><Content /></template>
+    {usedCards.map(({ id, href, title, summary, formula }) => (
+      <template data-card-id={id} data-card-title={title} data-card-href={href}>
+        <p>{summary}</p>
+        {formula && <Fragment set:html={formula} />}
+      </template>
     ))}
   </>}
 </knowledge-article>
@@ -35,7 +41,8 @@ const usedCards = await Promise.all(cards.filter(card => matchedIds.has(card.id)
       const dialog = this.querySelector('dialog');
       const title = this.querySelector('#knowledge-title');
       const body = this.querySelector('[data-card-body]');
-      if (!dialog || !title || !body || typeof dialog.showModal !== 'function') return;
+      const detail = this.querySelector<HTMLAnchorElement>('[data-card-detail]');
+      if (!dialog || !title || !body || !detail || typeof dialog.showModal !== 'function') return;
       const templates = new Map([...this.querySelectorAll<HTMLTemplateElement>('template[data-card-id]')]
         .map(template => [template.dataset.cardId, template]));
 
@@ -51,6 +58,7 @@ const usedCards = await Promise.all(cards.filter(card => matchedIds.has(card.id)
         event.preventDefault();
         trigger = link;
         title.textContent = template.dataset.cardTitle ?? link.textContent;
+        detail.href = template.dataset.cardHref ?? link.href;
         body.replaceChildren(template.content.cloneNode(true));
         body.scrollTop = 0;
         dialog.showModal();
@@ -81,7 +89,7 @@ const usedCards = await Promise.all(cards.filter(card => matchedIds.has(card.id)
   }
   .knowledge-term:hover { color: var(--accent); }
   .knowledge-dialog {
-    width: min(32rem, calc(100% - 1.5rem));
+    width: min(28rem, calc(100% - 1.5rem));
     max-height: min(80dvh, 34rem);
     padding: 0;
     border: 1px solid var(--line);
@@ -115,5 +123,7 @@ const usedCards = await Promise.all(cards.filter(card => matchedIds.has(card.id)
     font-size: 1.4rem;
   }
   .knowledge-panel header button:hover { background: var(--page); }
+  .knowledge-panel footer { padding: .5rem 1rem .75rem; border-top: 1px solid var(--line); }
+  .knowledge-panel footer a { display: inline-block; padding: .25rem 0; font-size: .9rem; font-weight: 650; }
   .knowledge-body { min-height: 0; overflow: auto; padding: .25rem 1rem .6rem; overscroll-behavior: contain; }
 </style>

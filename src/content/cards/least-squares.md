@@ -1,12 +1,19 @@
 ---
-title: 最小二乘
-aliases: [正规方程, 残差平方和, 岭回归]
+title: "最小二乘与正规方程"
+aliases: ["最小二乘", "正规方程", "残差"]
+category: optimization
+summary: "用预测残差的平方和选参数；最优残差与模型能产生的预测空间正交。"
+source: "S2 · PDF 第 81–92 页"
+formula: |-
+  XX^\top w=Xy
 ---
 
-若样本放在 $X$ 的列里，预测为 $X^\top w$，令残差 $r=X^\top w-y$：
-$$
-f(w)=\tfrac12\|r\|^2,\quad
-\nabla f=Xr,\quad
-\nabla f=0\iff XX^\top w=Xy.
-$$
-$XX^\top$ 可逆时可以求唯一的 $w$。加上惩罚 $\tfrac{\lambda}{2}\|w\|^2$，正规方程左侧的矩阵变成 $XX^\top+\lambda I$。
+课件每列一个样本：$X\in\mathbb R^{d\times n}$，$y\in\mathbb R^n$，预测为 $X^\top w$。
+
+$$L=\tfrac12\|X^\top w-y\|^2,\quad\nabla L=X(X^\top w-y),\quad H=XX^\top.$$
+
+因为 $v^\top Hv=\|X^\top v\|^2\ge0$，目标凸。令梯度为零得到正规方程；X 行满秩时唯一解 $w=(XX^\top)^{-1}Xy$。秩亏时参数可不唯一，但最优预测唯一。
+
+例：常数模型拟合 1、3，有 $X=[1,1]$，故 $2w=4,w=2$，残差为 $(1,-1)$，与预测方向 $(1,1)$ 垂直。
+
+解的稳定性依赖最小奇异值；正规方程会平方条件数，实际数值计算常用 QR 或 SVD，而不显式求逆。

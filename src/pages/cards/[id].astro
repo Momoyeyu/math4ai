@@ -11,11 +11,14 @@ interface Props { card: CollectionEntry<'cards'> }
 const { card } = Astro.props;
 const { Content } = await render(card);
 ---
-<Base title={card.data.title} current="cards">
+<Base title={card.data.title} description={card.data.summary} current="cards">
   <div class="shell reading">
-    <div class="breadcrumbs"><a href="/cards/"><span aria-hidden="true">←</span> 知识卡片</a></div>
+    <div class="breadcrumbs"><a href="/cards/"><span aria-hidden="true">←</span> 词典</a></div>
     <article class="article common-article">
-      <header class="article-header"><h1>{card.data.title}</h1></header>
+      <header class="article-header">
+        <h1>{card.data.title}</h1>
+        <p class="source-note">{card.data.source}</p>
+      </header>
       <div class="rich-text"><Content /></div>
     </article>
   </div>

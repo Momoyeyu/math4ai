@@ -21,7 +21,10 @@ export default function ProblemIndex({ groups }: { groups: Group[] }) {
   return (
     <>
       <header className="page-toolbar">
-        <h1>课件例题</h1>
+        <div className="problem-index-heading">
+          <h1>课件例题</h1>
+          <a className="dictionary-entry" href="/cards/">词典</a>
+        </div>
         <div className="library-controls" role="search" aria-label="题库筛选">
           <input className="search" type="search" aria-label="搜索例题" placeholder="搜索例题" value={query}
             onChange={event => setQuery(event.target.value)} />

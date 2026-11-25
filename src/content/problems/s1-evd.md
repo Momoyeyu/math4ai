@@ -13,7 +13,7 @@ basics: [linear-algebra]
 
 ## 解题过程
 
-沿第三行展开，
+行列式沿第三行展开：
 $$
 \det(A-\lambda I)=(2-\lambda)[(-1-\lambda)(3-\lambda)-12]
 =(2-\lambda)(\lambda+3)(\lambda-5).
@@ -29,7 +29,7 @@ $$
 Q=\begin{bmatrix}-3/\sqrt{10}&1/\sqrt2&0\\1/\sqrt{10}&1/\sqrt2&0\\0&0&1\end{bmatrix},\qquad
 \Lambda=\operatorname{diag}(-3,5,2).
 $$
-对 $Q$ 左上角用二阶求逆公式 $\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=(ad-bc)^{-1}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$，得
+二阶求逆用在 $Q$ 左上角。这个子块的行列式为 $-3/\sqrt{20}-1/\sqrt{20}=-4/\sqrt{20}$，因此
 $$
 Q^{-1}=\begin{bmatrix}-\sqrt{10}/4&\sqrt{10}/4&0\\\sqrt2/4&3\sqrt2/4&0\\0&0&1\end{bmatrix}.
 $$

@@ -1,12 +1,17 @@
 ---
-title: 链式法则
-aliases: [复合函数求导, Jacobian, 雅可比矩阵]
+title: "多元链式法则"
+aliases: ["链式法则", "复合函数求导"]
+category: calculus
+summary: "一条依赖路径上的导数相乘，不同路径的贡献相加。"
+source: "S2 · PDF 第 7–11 页"
+formula: |-
+  \frac{\partial f}{\partial x_j}=\sum_i\frac{\partial f}{\partial u_i}\frac{\partial u_i}{\partial x_j}
 ---
 
-沿每条路径相乘，再把不同路径的结果相加。若 $z=f(u(x),v(x))$，则
-$$
-\frac{dz}{dx}=
-\frac{\partial f}{\partial u}\frac{du}{dx}
-+\frac{\partial f}{\partial v}\frac{dv}{dx}.
-$$
-矩阵写法 $\nabla_x f=J_g^\top\nabla_g f$，其中 $g$ 是中间向量，$J_g$ 的行是输出、列是输入。先看维度再乘。
+若 $u=g(x)$、$f=h(u)$，底层变量改变时可能同时改变多个中间变量，所以必须把所有路径都算上，外层偏导在 $u=g(x)$ 处取值。
+
+例如 $f=u^2+v^2,u=x+y,v=x-y$：
+
+$$f_x=2u\cdot1+2v\cdot1=4x,\qquad f_y=2u\cdot1+2v\cdot(-1)=4y.$$
+
+直接展开得 $f=2x^2+2y^2$，可用于核对。不能只沿 u 一条路径求导。

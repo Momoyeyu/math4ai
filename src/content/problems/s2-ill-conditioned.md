@@ -81,7 +81,7 @@ $$
 
 其中 $\boldsymbol{\Sigma}^{\top\dagger} = (\boldsymbol{\Sigma}\boldsymbol{\Sigma}^{\top})^{-1}\boldsymbol{\Sigma}$ 是对 $\boldsymbol{\Sigma}$ 中所有非零元取倒数得到的"对角"矩阵，$\boldsymbol{u}_i \in \mathbb{R}^d$、$\boldsymbol{v}_i \in \mathbb{R}^n$ 分别是 $\boldsymbol{X}$ 的左、右奇异向量。
 
-> **伪逆（Moore–Penrose pseudoinverse）**：上面这个 $\sum_i \frac{1}{\sigma_i}\boldsymbol{u}_i\boldsymbol{v}_i^{\top}$ 正是"对奇异值取倒数"的操作，它是对非方阵或奇异矩阵定义的**广义逆**，在无法直接求逆时提供类似逆矩阵的功能，是求解线性方程组与最小二乘问题的统一工具，对 $\boldsymbol X^\top$ 应记作 $(\boldsymbol X^\top)^\dagger$。行满秩时 $(\boldsymbol{X}^{\top})^{\dagger} = (\boldsymbol{X}\boldsymbol{X}^{\top})^{-1}\boldsymbol{X}$，正好就是最小二乘解中的那个矩阵。
+因此上式正是 $X^\top$ 的伪逆 $(X^\top)^\dagger$。
 
 **关键观察**：$(\boldsymbol{X}\boldsymbol{X}^{\top})^{-1}\boldsymbol{X}$ 的"放大倍数"是 $\frac{1}{\sigma_i}$——$\boldsymbol{y}$ 沿 $\boldsymbol{v}_i$ 方向的分量会被放大 $\frac{1}{\sigma_i}$ 倍后映射到 $\boldsymbol{u}_i$ 方向。**最小奇异值 $\sigma_d$ 越小，沿 $\boldsymbol{v}_d$ 方向的扰动被放大得越狠。**
 
