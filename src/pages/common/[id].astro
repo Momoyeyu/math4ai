@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import KnowledgeArticle from '../../components/KnowledgeArticle.astro';
 import { getBasics, getProblems } from '../../lib/catalog';
 export async function getStaticPaths() {
   const [basics, problems] = await Promise.all([getBasics(), getProblems()]);
@@ -18,7 +19,7 @@ const { Content } = await render(entry);
     <div class="breadcrumbs"><a href="/common/"><span aria-hidden="true">←</span> 基础速查</a></div>
     <article class="article common-article">
       <header class="article-header"><h1>{entry.data.title}</h1></header>
-      <div class="rich-text"><Content /></div>
+      <KnowledgeArticle><Content /></KnowledgeArticle>
       {problems.length ? <section class="related"><h2>相关例题</h2>
         <ul>{problems.map(problem => <li><a href={`/problems/${problem.id}/`}>{problem.data.title}</a></li>)}</ul>
       </section> : null}

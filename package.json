@@ -6,12 +6,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check && node --test test/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/react": "4.4.2",
     "astro": "5.18.2",
     "katex": "0.16.47",
+    "parse5": "8.1.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "rehype-katex": "7.0.1",

@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getKnowledgeCards } from '../../lib/catalog';
+import { cardHref } from '../../lib/knowledge-links';
+const cards = await getKnowledgeCards();
+---
+<Base title="知识卡片" current="cards">
+  <div class="shell common">
+    <h1>知识卡片</h1>
+    <ul class="problem-list basic-list">
+      {cards.map(({ id, data }) => <li><a href={cardHref(id)}>{data.title}</a></li>)}
+    </ul>
+  </div>
+</Base>

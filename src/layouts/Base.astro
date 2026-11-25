@@ -2,7 +2,7 @@
 import 'katex/dist/katex.min.css';
 import '../styles/site.css';
 
-interface Props { title: string; description?: string; current?: 'problems' | 'common'; }
+interface Props { title: string; description?: string; current?: 'problems' | 'common' | 'cards'; }
 const { title, description = '按北邮《人工智能数学方法》课件复习例题。', current } = Astro.props;
 ---
 <!doctype html>
@@ -22,6 +22,7 @@ const { title, description = '按北邮《人工智能数学方法》课件复�
         <nav aria-label="主导航">
           <a href="/" aria-current={current === 'problems' ? 'page' : undefined}>题库</a>
           <a href="/common/" aria-current={current === 'common' ? 'page' : undefined}>基础速查</a>
+          <a href="/cards/" aria-current={current === 'cards' ? 'page' : undefined}>知识卡片</a>
         </nav>
       </div>
     </header>

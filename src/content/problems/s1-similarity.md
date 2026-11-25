@@ -19,28 +19,31 @@ $$
 
 ## 解题过程
 
-令 $C=[\alpha_1,\alpha_2,\alpha_3]$。题目依次告诉你 $A$ 作用在 $C$ 每一列后的坐标，所以
+令 $C=[\alpha_1,\alpha_2,\alpha_3]$。把每个 $A\alpha_i$ 在这组基底下的系数写成一列：
 $$
 AC=CB,\qquad B=\begin{bmatrix}3&2&-2\\0&-1&0\\4&2&-3\end{bmatrix}.
 $$
-$C$ 可逆，故 $B=C^{-1}AC$。$B$ 的每个数字都已知，所以先求它的特征值。若 $Bv=\lambda v$ 且 $v\ne 0$，用 $AC=CB$ 可得
+$C$ 可逆，$B=C^{-1}AC$。两边的特征向量可用 $C$ 互相转换，所以先算 $B$：
 $$
-A(Cv)=(AC)v=(CB)v=C(Bv)=\lambda(Cv).
+Bv=\lambda v,\ v\ne0
+\iff
+A(Cv)=(AC)v=(CB)v=C(Bv)=\lambda(Cv),\ Cv\ne0.
 $$
-$C$ 可逆，保证 $Cv\ne 0$，所以 $\lambda$ 也是 $A$ 的特征值。反过来，若 $Au=\lambda u$，用 $v=C^{-1}u$ 能得到 $Bv=\lambda v$，因此两边的特征值相同。
 
-### 为什么要求行列式等于零
+### 求特征值
 
-**特征值** $\lambda$ 要能找到一个非零向量 $v$，使 $Bv=\lambda v$。用单位矩阵 $I$ 把右边写成 $\lambda Iv$，两边相减并提取 $v$，得到
+特征向量必须非零，因此
 $$
-Bv-\lambda Iv=0
-\quad\Longleftrightarrow\quad (B-\lambda I)v=0.
+\begin{aligned}
+Bv=\lambda v
+&\iff Bv-\lambda Iv=0
+\iff (B-\lambda I)v=0,\\
+\exists\,v\ne0:\ (B-\lambda I)v=0
+&\iff B-\lambda I\text{ 不可逆}
+\iff \det(B-\lambda I)=0.
+\end{aligned}
 $$
-如果 $B-\lambda I$ 可逆，左乘它的逆矩阵就会得到 $v=0$。要让方程有非零解，矩阵必须不可逆。反过来，方阵不可逆时，各列线性相关，确实能用一组不全为零的系数把这些列加成零向量。按方阵的判据，这就变成了 $\det(B-\lambda I)=0$。
-
-### 把本题的行列式算出来
-
-$\lambda I$ 只在对角线上有 $\lambda$，所以只从 $B$ 的三个对角元素各减去一个 $\lambda$：
+只在对角线上减去 $\lambda$：
 $$
 B-\lambda I=\begin{bmatrix}
 3-\lambda & 2 & -2\\
@@ -48,35 +51,58 @@ B-\lambda I=\begin{bmatrix}
 4 & 2 & -3-\lambda
 \end{bmatrix}.
 $$
-
-第二行只有中间一项可能非零，因此沿第二行展开最省事。取出第 $2$ 行第 $2$ 列的元素 $-1-\lambda$，它的符号因子是 $(-1)^{2+2}=+1$。划掉这一行和这一列，留下一个 $2\times 2$ 行列式。用「主对角相乘，再减副对角相乘」来算：
+沿第二行展开行列式，只剩中间一项，符号为 $(-1)^{2+2}=1$：
 $$
 \begin{aligned}
 \det(B-\lambda I)
-&=(-1-\lambda)
+&=(-1-\lambda)(-1)^{2+2}
 \begin{vmatrix}
 3-\lambda & -2\\
 4 & -3-\lambda
 \end{vmatrix}\\
-&=(-1-\lambda)\big[(3-\lambda)(-3-\lambda)-(-2)\cdot 4\big]\\
-&=(-1-\lambda)\big[\lambda^2-9+8\big]\\
+&=(-1-\lambda)\big[(3-\lambda)(-3-\lambda)-(-2)\cdot4\big]\\
+&=(-1-\lambda)\big[(\lambda-3)(\lambda+3)+8\big]\\
+&=-(\lambda+1)(\lambda^2-9+8)\\
 &=-(\lambda+1)(\lambda^2-1)\\
 &=-(\lambda+1)^2(\lambda-1).
 \end{aligned}
 $$
+令它为零，得到 $\lambda=-1$（二重根）和 $\lambda=1$。
 
-第三行用到 $(3-\lambda)(-3-\lambda)=(\lambda-3)(\lambda+3)=\lambda^2-9$。把最后一行设为零，得到 $\lambda=-1$（二重根）和 $\lambda=1$。
+### 求特征向量并对角化
 
-### 代回去找特征向量
-
-$\lambda=-1$ 时，$(B+I)v=0$ 的第一行和第三行相同，第二行全为零，只剩 $4v_1+2v_2-2v_3=0$，即 $v_3=2v_1+v_2$。分别取 $(v_1,v_2)=(1,0),(0,1)$，得到 $(1,0,2)^\top$ 和 $(0,1,1)^\top$。
-
-$\lambda=1$ 时，$(B-I)v=0$ 的第二行给出 $-2v_2=0$，第一行给出 $2v_1+2v_2-2v_3=0$。所以 $v_2=0,\ v_1=v_3$，取 $v_1=1$ 得 $(1,0,1)^\top$，代回第三行也成立。
-
-三个向量线性无关，所以可对角化。将它们乘回 $C$，得
+设 $v=(x,y,z)^\top$。代入 $\lambda=-1$，上下两行相同：
 $$
-P=[\alpha_1+2\alpha_3,\ \alpha_2+\alpha_3,\ \alpha_1+\alpha_3],\qquad
-P^{-1}AP=\operatorname{diag}(-1,-1,1).
+\begin{aligned}
+(B+I)v=0
+&\iff \begin{bmatrix}4&2&-2\\0&0&0\\4&2&-2\end{bmatrix}v=0\\
+&\iff 4x+2y-2z=0
+\iff z=2x+y.
+\end{aligned}
+$$
+取 $(x,y)=(1,0),(0,1)$，得到两个特征向量 $(1,0,2)^\top,(0,1,1)^\top$。
+
+代入 $\lambda=1$：
+$$
+\begin{aligned}
+(B-I)v=0
+&\iff \begin{bmatrix}2&2&-2\\0&-2&0\\4&2&-4\end{bmatrix}v=0\\
+&\iff y=0,\ z=x.
+\end{aligned}
+$$
+取 $x=1$ 得到 $(1,0,1)^\top$。把三个向量拼成 $Q$：
+$$
+Q=\begin{bmatrix}1&0&1\\0&1&0\\2&1&1\end{bmatrix},\quad
+\det Q=1\cdot1-1\cdot2=-1,\quad
+BQ=Q\Lambda,\quad \Lambda=\operatorname{diag}(-1,-1,1).
+$$
+$Q$ 可逆，因此可对角化。换回原坐标：
+$$
+\begin{aligned}
+P&=CQ=[\alpha_1+2\alpha_3,\ \alpha_2+\alpha_3,\ \alpha_1+\alpha_3],\\
+AP&=ACQ=CBQ=CQ\Lambda=P\Lambda,\\
+P^{-1}AP&=\Lambda.
+\end{aligned}
 $$
 
 ## 考场自查

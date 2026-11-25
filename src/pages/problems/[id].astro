@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import KnowledgeArticle from '../../components/KnowledgeArticle.astro';
 import StudyTools from '../../components/StudyTools';
 import { chapters, getBasics, getProblems } from '../../lib/catalog';
 
@@ -54,7 +55,7 @@ const chapterTitle = chapters.find(item => item.id === chapter)?.title;
         </nav> : null}
       </aside>
       <article class="article">
-        <div class="rich-text"><Content /></div>
+        <KnowledgeArticle><Content /></KnowledgeArticle>
         <StudyTools client:visible id={entry.id} title={title} source={source} reference={Astro.url.pathname} />
         <nav class="pagination" aria-label="相邻例题">
           {previous ? <a href={`/problems/${previous.id}/`}><span>上一题</span>{previous.data.title}</a> : <div />}

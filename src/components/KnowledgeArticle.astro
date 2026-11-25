@@ -1,0 +1,119 @@
+---
+import { render } from 'astro:content';
+import { getKnowledgeCards } from '../lib/catalog';
+import { linkKnowledgeTerms } from '../lib/knowledge-links';
+
+const [source, cards] = await Promise.all([Astro.slots.render('default'), getKnowledgeCards()]);
+const { markup, matchedIds } = linkKnowledgeTerms(source, cards);
+const usedCards = await Promise.all(cards.filter(card => matchedIds.has(card.id)).map(async card => ({
+  id: card.id,
+  title: card.data.title,
+  Content: (await render(card)).Content,
+})));
+---
+<knowledge-article>
+  <div class="rich-text" set:html={markup} />
+  {usedCards.length > 0 && <>
+    <dialog class="knowledge-dialog" aria-labelledby="knowledge-title">
+      <div class="knowledge-panel">
+        <header>
+          <h2 id="knowledge-title"></h2>
+          <form method="dialog"><button type="submit" aria-label="关闭知识卡片" autofocus>×</button></form>
+        </header>
+        <div class="rich-text knowledge-body" data-card-body></div>
+      </div>
+    </dialog>
+    {usedCards.map(({ id, title, Content }) => (
+      <template data-card-id={id} data-card-title={title}><Content /></template>
+    ))}
+  </>}
+</knowledge-article>
+
+<script>
+  class KnowledgeArticle extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector('dialog');
+      const title = this.querySelector('#knowledge-title');
+      const body = this.querySelector('[data-card-body]');
+      if (!dialog || !title || !body || typeof dialog.showModal !== 'function') return;
+      const templates = new Map([...this.querySelectorAll<HTMLTemplateElement>('template[data-card-id]')]
+        .map(template => [template.dataset.cardId, template]));
+
+      let trigger: HTMLAnchorElement | null = null;
+      this.addEventListener('click', event => {
+        if (!(event instanceof MouseEvent) || event.defaultPrevented || event.button !== 0 ||
+            event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
+            !(event.target instanceof Element)) return;
+        const link = event.target.closest<HTMLAnchorElement>('a[data-knowledge-card]');
+        const template = link && templates.get(link.dataset.knowledgeCard);
+        if (!link || !template || dialog.open) return;
+
+        event.preventDefault();
+        trigger = link;
+        title.textContent = template.dataset.cardTitle ?? link.textContent;
+        body.replaceChildren(template.content.cloneNode(true));
+        body.scrollTop = 0;
+        dialog.showModal();
+      });
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        body.replaceChildren();
+        trigger?.focus({ preventScroll: true });
+        trigger = null;
+      });
+    }
+  }
+
+  customElements.define('knowledge-article', KnowledgeArticle);
+</script>
+
+<style is:global>
+  knowledge-article { display: block; }
+  .knowledge-term {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: var(--accent);
+    text-underline-offset: .22em;
+    cursor: help;
+  }
+  .knowledge-term:hover { color: var(--accent); }
+  .knowledge-dialog {
+    width: min(32rem, calc(100% - 1.5rem));
+    max-height: min(80dvh, 34rem);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+    color: var(--ink);
+    background: var(--sheet);
+    box-shadow: 0 .8rem 2.25rem #19252c24;
+  }
+  .knowledge-dialog::backdrop { background: #19252c38; }
+  .knowledge-panel { display: flex; flex-direction: column; max-height: min(80dvh - 2px, 34rem - 2px); }
+  .knowledge-panel header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .5rem .75rem .5rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .knowledge-panel header h2 { font-size: 1.12rem; }
+  .knowledge-panel header button {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: .3rem;
+    color: var(--muted);
+    background: transparent;
+    font-size: 1.4rem;
+  }
+  .knowledge-panel header button:hover { background: var(--page); }
+  .knowledge-body { min-height: 0; overflow: auto; padding: .25rem 1rem .6rem; overscroll-behavior: contain; }
+</style>

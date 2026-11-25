@@ -24,4 +24,12 @@ const common = defineCollection({
   }),
 });
 
-export const collections = { problems, common };
+const cards = defineCollection({
+  loader: glob({ base: './src/content/cards', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string().trim().min(2),
+    aliases: z.array(z.string().trim().min(2)).default([]),
+  }),
+});
+
+export const collections = { problems, common, cards };

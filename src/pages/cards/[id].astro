@@ -1,0 +1,22 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getKnowledgeCards } from '../../lib/catalog';
+
+export async function getStaticPaths() {
+  return (await getKnowledgeCards()).map(card => ({ params: { id: card.id }, props: { card } }));
+}
+
+interface Props { card: CollectionEntry<'cards'> }
+const { card } = Astro.props;
+const { Content } = await render(card);
+---
+<Base title={card.data.title} current="cards">
+  <div class="shell reading">
+    <div class="breadcrumbs"><a href="/cards/"><span aria-hidden="true">←</span> 知识卡片</a></div>
+    <article class="article common-article">
+      <header class="article-header"><h1>{card.data.title}</h1></header>
+      <div class="rich-text"><Content /></div>
+    </article>
+  </div>
+</Base>

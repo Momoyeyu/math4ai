@@ -19,3 +19,7 @@ export async function getProblems() {
 export async function getBasics() {
   return (await getCollection('common')).sort((a, b) => a.data.order - b.data.order);
 }
+
+export async function getKnowledgeCards() {
+  return (await getCollection('cards')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'zh-CN'));
+}
