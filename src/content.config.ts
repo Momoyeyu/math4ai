@@ -1,0 +1,27 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const chapters = z.enum(['1', '2', '3.1–3.2', '3.3', '3.4']);
+
+const problems = defineCollection({
+  loader: glob({ base: './src/content/problems', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string().min(1),
+    chapter: chapters,
+    order: z.number().int().positive(),
+    source: z.string().min(1),
+    summary: z.string().min(1),
+    basics: z.array(z.string()).default([]),
+  }),
+});
+
+const common = defineCollection({
+  loader: glob({ base: './src/content/common', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string().min(1),
+    summary: z.string().min(1),
+    order: z.number().int().positive(),
+  }),
+});
+
+export const collections = { problems, common };

@@ -1,0 +1,43 @@
+# 人工智能数学方法 · 课件例题
+
+给自己考前复习用的本地题库。按模块查题，也可以直接搜 SVD、Hessian、Adam 或 Shampoo。先写出第一步，再用题解补齐推导。每题附「考场自查」，用来检查是否能脱稿完成。
+
+## 本地运行与部署
+
+需要 Node.js 22、npm 和 Make。在题库目录运行 `make dev`，打开 http://127.0.0.1:4321。首次运行或锁文件更新时，Make 会用 `npm ci` 安装依赖。
+
+| 命令 | 用途 |
+| --- | --- |
+| `make` | 查看可用命令 |
+| `make install` | 安装依赖 |
+| `make dev` | 启动开发服务器 |
+| `make check` | 检查类型和内容结构 |
+| `make build` | 生成静态文件 |
+| `make preview` | 构建并预览产物 |
+| `make deploy` | 先检查，再生成可部署的 `dist/` |
+
+本地端口可以指定，例如 `make dev PORT=4322` 或 `make preview PORT=4322`。部署时将 `dist/` 作为静态站点的根目录。
+
+分数、矩阵与多行公式在构建时由 KaTeX 生成。已掌握标记存在当前浏览器中。「复制提问」会带上题目、课件页码和你写下的疑问。
+
+## 维护内容
+
+- `src/content/problems/` 每题一篇 Markdown。同一题干的子问或重复讲解放在同一篇。
+- `src/content/common/` 基础速查，由题目的 `basics` 字段连接。
+- `src/content.config.ts` 校验元数据。新增题需要题名、章节、章内顺序、来源、解题入口和基础索引。
+- 题目采用「题目」「解题过程」「考场自查」三段。补充算例要注明。行内公式用单个美元符号，块公式用独占行的双美元符号，多行公式用 KaTeX 的 aligned 环境。
+- 静态页面负责正文与公式，React 处理搜索、掌握标记和提问复制。
+
+## 课件范围
+
+2026-11-22 从北邮云邮教学空间的「人工智能数学方法」课程主页下载。该页列出模块一至三。后续课件可以照相同格式继续加入。题页以 PDF 的物理页码标注出处。
+
+| 课程页文件 | 本地原件 | 页数 |
+| --- | --- | ---: |
+| AImath-S1.pdf | sources/S1.pdf | 138 |
+| AImath-S2(1).pdf | sources/S2.pdf | 129 |
+| AImath-S3.1-3.2.pdf | sources/S31-32.pdf | 43 |
+| AImath-S3.3(2).pdf | sources/S33.pdf | 57 |
+| AImath-S3.4(1).pdf | sources/S34.pdf | 31 |
+
+当前 3.4 以 Shampoo 为主题。课件原件放在本地 `sources/`，由 Git 忽略。

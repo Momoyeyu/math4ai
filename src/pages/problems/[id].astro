@@ -1,0 +1,66 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import StudyTools from '../../components/StudyTools';
+import { chapters, getBasics, getProblems } from '../../lib/catalog';
+
+export const getStaticPaths = (async () => {
+  const [problems, basics] = await Promise.all([getProblems(), getBasics()]);
+  const basicsById = new Map(basics.map(entry => [entry.id, entry.data.title]));
+  return problems.map((entry, index) => ({
+    params: { id: entry.id },
+    props: {
+      entry,
+      previous: problems[index - 1],
+      next: problems[index + 1],
+      links: entry.data.basics.map(id => {
+        const title = basicsById.get(id);
+        if (!title) throw new Error(`题目 ${entry.id} 引用了不存在的基础文章 ${id}`);
+        return { id, title };
+      }),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: CollectionEntry<'problems'>;
+  previous?: CollectionEntry<'problems'>;
+  next?: CollectionEntry<'problems'>;
+  links: { id: string; title: string }[];
+}
+
+const { entry, previous, next, links } = Astro.props;
+const { Content, headings } = await render(entry);
+const { title, chapter, summary, source } = entry.data;
+const chapterTitle = chapters.find(item => item.id === chapter)?.title;
+---
+<Base title={title} current="problems" description={summary}>
+  <div class="shell reading">
+    <div class="breadcrumbs"><a href={`/#chapter-${chapter}`}><span aria-hidden="true">←</span> {chapterTitle}</a></div>
+    <div class="reading-grid">
+      <header class="article-header">
+        <h1>{title}</h1>
+        <p class="source-note">{source}</p>
+      </header>
+      <aside class="contents">
+        <nav aria-label="本题目录">
+          {headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+          <a href="#ask">复习操作</a>
+        </nav>
+        {links.length ? <nav class="prereqs" aria-label="基础速查">
+          <h2>基础速查</h2>
+          {links.map(({ id, title }) => <a href={`/common/${id}/`}>{title}</a>)}
+        </nav> : null}
+      </aside>
+      <article class="article">
+        <div class="rich-text"><Content /></div>
+        <StudyTools client:visible id={entry.id} title={title} source={source} reference={Astro.url.pathname} />
+        <nav class="pagination" aria-label="相邻例题">
+          {previous ? <a href={`/problems/${previous.id}/`}><span>上一题</span>{previous.data.title}</a> : <div />}
+          {next ? <a href={`/problems/${next.id}/`}><span>下一题</span>{next.data.title}</a> : <a href="/">返回题库</a>}
+        </nav>
+      </article>
+    </div>
+  </div>
+</Base>

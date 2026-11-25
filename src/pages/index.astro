@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import ProblemIndex from '../components/ProblemIndex';
+import { chapters, getProblems } from '../lib/catalog';
+const problems = await getProblems();
+const groups = chapters.map(chapter => ({
+  ...chapter,
+  problems: problems.filter(({ data }) => data.chapter === chapter.id)
+    .map(({ id, data: { title, summary, source } }) => ({ id, title, terms: `${title} ${summary} ${source} ${chapter.title} ${chapter.focus}`.toLowerCase() })),
+}));
+---
+<Base title="课件例题" current="problems">
+  <div class="shell home">
+    <ProblemIndex client:load groups={groups} />
+  </div>
+</Base>
