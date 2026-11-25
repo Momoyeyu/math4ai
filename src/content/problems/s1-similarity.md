@@ -23,13 +23,55 @@ $$
 $$
 AC=CB,\qquad B=\begin{bmatrix}3&2&-2\\0&-1&0\\4&2&-3\end{bmatrix}.
 $$
-$C$ 可逆，故 $B=C^{-1}AC$。如果 $Bv=\lambda v$，左乘 $C$ 就有 $A(Cv)=\lambda(Cv)$，所以可以先算 $B$。
+$C$ 可逆，故 $B=C^{-1}AC$。$B$ 的每个数字都已知，所以先求它的特征值。若 $Bv=\lambda v$ 且 $v\ne 0$，用 $AC=CB$ 可得
+$$
+A(Cv)=(AC)v=(CB)v=C(Bv)=\lambda(Cv).
+$$
+$C$ 可逆，保证 $Cv\ne 0$，所以 $\lambda$ 也是 $A$ 的特征值。反过来，若 $Au=\lambda u$，用 $v=C^{-1}u$ 能得到 $Bv=\lambda v$，因此两边的特征值相同。
 
-沿 $B-\lambda I$ 第二行展开行列式，得到
+### 为什么要求行列式等于零
+
+**特征值** $\lambda$ 要能找到一个非零向量 $v$，使 $Bv=\lambda v$。用单位矩阵 $I$ 把右边写成 $\lambda Iv$，两边相减并提取 $v$，得到
 $$
-(-1-\lambda)[(3-\lambda)(-3-\lambda)+8]=-(\lambda-1)(\lambda+1)^2.
+Bv-\lambda Iv=0
+\quad\Longleftrightarrow\quad (B-\lambda I)v=0.
 $$
-三个根是 $-1,-1,1$。$\lambda=-1$ 时，$(B+I)v=0$ 只有一条独立方程 $4v_1+2v_2-2v_3=0$。取两组自由变量 $(v_1,v_2)=(1,0),(0,1)$，得到 $(1,0,2)^\top,(0,1,1)^\top$。$\lambda=1$ 时，第二行给 $v_2=0$，第一行给 $v_1=v_3$，可取 $(1,0,1)^\top$。
+如果 $B-\lambda I$ 可逆，左乘它的逆矩阵就会得到 $v=0$。要让方程有非零解，矩阵必须不可逆。反过来，方阵不可逆时，各列线性相关，确实能用一组不全为零的系数把这些列加成零向量。按方阵的判据，这就变成了 $\det(B-\lambda I)=0$。
+
+### 把本题的行列式算出来
+
+$\lambda I$ 只在对角线上有 $\lambda$，所以只从 $B$ 的三个对角元素各减去一个 $\lambda$：
+$$
+B-\lambda I=\begin{bmatrix}
+3-\lambda & 2 & -2\\
+0 & -1-\lambda & 0\\
+4 & 2 & -3-\lambda
+\end{bmatrix}.
+$$
+
+第二行只有中间一项可能非零，因此沿第二行展开最省事。取出第 $2$ 行第 $2$ 列的元素 $-1-\lambda$，它的符号因子是 $(-1)^{2+2}=+1$。划掉这一行和这一列，留下一个 $2\times 2$ 行列式。用「主对角相乘，再减副对角相乘」来算：
+$$
+\begin{aligned}
+\det(B-\lambda I)
+&=(-1-\lambda)
+\begin{vmatrix}
+3-\lambda & -2\\
+4 & -3-\lambda
+\end{vmatrix}\\
+&=(-1-\lambda)\big[(3-\lambda)(-3-\lambda)-(-2)\cdot 4\big]\\
+&=(-1-\lambda)\big[\lambda^2-9+8\big]\\
+&=-(\lambda+1)(\lambda^2-1)\\
+&=-(\lambda+1)^2(\lambda-1).
+\end{aligned}
+$$
+
+第三行用到 $(3-\lambda)(-3-\lambda)=(\lambda-3)(\lambda+3)=\lambda^2-9$。把最后一行设为零，得到 $\lambda=-1$（二重根）和 $\lambda=1$。
+
+### 代回去找特征向量
+
+$\lambda=-1$ 时，$(B+I)v=0$ 的第一行和第三行相同，第二行全为零，只剩 $4v_1+2v_2-2v_3=0$，即 $v_3=2v_1+v_2$。分别取 $(v_1,v_2)=(1,0),(0,1)$，得到 $(1,0,2)^\top$ 和 $(0,1,1)^\top$。
+
+$\lambda=1$ 时，$(B-I)v=0$ 的第二行给出 $-2v_2=0$，第一行给出 $2v_1+2v_2-2v_3=0$。所以 $v_2=0,\ v_1=v_3$，取 $v_1=1$ 得 $(1,0,1)^\top$，代回第三行也成立。
 
 三个向量线性无关，所以可对角化。将它们乘回 $C$，得
 $$
