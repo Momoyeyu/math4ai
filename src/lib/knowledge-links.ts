@@ -1,3 +1,4 @@
+import { sitePath } from './site-paths.ts';
 import { defaultTreeAdapter as tree, html, parseFragment, serialize, type DefaultTreeAdapterTypes } from 'parse5';
 
 interface Card {
@@ -11,7 +12,7 @@ const skippedTags = new Set([
 ]);
 
 export function cardHref(id: string) {
-  return '/cards/' + encodeURIComponent(id) + '/';
+  return sitePath('/cards/' + encodeURIComponent(id) + '/');
 }
 
 export function linkKnowledgeTerms(source: string, cards: readonly Card[]) {

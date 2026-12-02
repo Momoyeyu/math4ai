@@ -1,6 +1,8 @@
-# 人工智能数学方法 · 课件例题
+# math4ai · Math for AI
 
-给自己考前复习用的本地题库。按模块查题，也可以直接搜 SVD、Hessian、Adam 或 Shampoo。先写出第一步，再用题解补齐推导。每题附「考场自查」，用来检查是否能脱稿完成。
+[在线题库](https://momoyeyu.github.io/math4ai/)
+
+人工智能数学方法的课件例题、题解和知识词典。按模块查题，也可以直接搜 SVD、Hessian、Adam 或 Shampoo。先写出第一步，再用题解补齐推导。每题附「考场自查」，用来检查是否能脱稿完成。
 
 ## 本地运行与部署
 
@@ -16,7 +18,7 @@
 | `make preview` | 构建并预览产物 |
 | `make deploy` | 先检查，再生成可部署的 `dist/` |
 
-部署时将 `dist/` 作为静态站点的根目录。
+推送到 `master` 后，GitHub Actions 检查并构建站点，再发布到 GitHub Pages。如需本地检查 Pages 子路径，运行 `MATH4AI_PAGES=1 make preview`，再打开终端显示的 `/math4ai/` 地址。
 
 分数、矩阵与多行公式在构建时由 KaTeX 生成。已掌握标记存在当前浏览器中。「复制提问」会带上题目、课件页码和你写下的疑问。
 

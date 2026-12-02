@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../lib/site-paths';
 import type { GetStaticPaths } from 'astro';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
@@ -38,7 +39,7 @@ const chapterTitle = chapters.find(item => item.id === chapter)?.title;
 ---
 <Base title={title} current="problems" description={summary}>
   <div class="shell reading">
-    <div class="breadcrumbs"><a href={`/#chapter-${chapter}`}><span aria-hidden="true">←</span> {chapterTitle}</a></div>
+    <div class="breadcrumbs"><a href={sitePath(`/#chapter-${chapter}`)}><span aria-hidden="true">←</span> {chapterTitle}</a></div>
     <div class="reading-grid">
       <header class="article-header">
         <h1>{title}</h1>
@@ -51,15 +52,15 @@ const chapterTitle = chapters.find(item => item.id === chapter)?.title;
         </nav>
         {links.length ? <nav class="prereqs" aria-label="基础速查">
           <h2>基础速查</h2>
-          {links.map(({ id, title }) => <a href={`/common/${id}/`}>{title}</a>)}
+          {links.map(({ id, title }) => <a href={sitePath(`/common/${id}/`)}>{title}</a>)}
         </nav> : null}
       </aside>
       <article class="article">
         <KnowledgeArticle><Content /></KnowledgeArticle>
         <StudyTools client:visible id={entry.id} title={title} source={source} reference={Astro.url.pathname} />
         <nav class="pagination" aria-label="相邻例题">
-          {previous ? <a href={`/problems/${previous.id}/`}><span>上一题</span>{previous.data.title}</a> : <div />}
-          {next ? <a href={`/problems/${next.id}/`}><span>下一题</span>{next.data.title}</a> : <a href="/">返回题库</a>}
+          {previous ? <a href={sitePath(`/problems/${previous.id}/`)}><span>上一题</span>{previous.data.title}</a> : <div />}
+          {next ? <a href={sitePath(`/problems/${next.id}/`)}><span>下一题</span>{next.data.title}</a> : <a href={sitePath('/')}>返回题库</a>}
         </nav>
       </article>
     </div>

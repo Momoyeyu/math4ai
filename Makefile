@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-DEPS := node_modules/.aimath-deps
+DEPS := node_modules/.math4ai-deps
 
 .PHONY: help install dev check build preview deploy
 

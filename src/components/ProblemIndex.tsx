@@ -1,3 +1,4 @@
+import { sitePath } from '../lib/site-paths';
 import { useDeferredValue, useState } from 'react';
 import { useSolved } from '../lib/study-store';
 
@@ -23,7 +24,7 @@ export default function ProblemIndex({ groups }: { groups: Group[] }) {
       <header className="page-toolbar">
         <div className="problem-index-heading">
           <h1>课件例题</h1>
-          <a className="dictionary-entry" href="/cards/">词典</a>
+          <a className="dictionary-entry" href={sitePath('/cards/')}>词典</a>
         </div>
         <div className="library-controls" role="search" aria-label="题库筛选">
           <input className="search" type="search" aria-label="搜索例题" placeholder="搜索例题" value={query}
@@ -49,7 +50,7 @@ export default function ProblemIndex({ groups }: { groups: Group[] }) {
                 </header>
                 <ul className="problem-list">
                   {group.problems.map(({ id, title }) => (
-                    <li key={id}><a href={`/problems/${id}/`}>
+                    <li key={id}><a href={sitePath(`/problems/${id}/`)}>
                       <span>{title}</span>
                       {solved.has(id) ? <span className="solved-mark" role="img" aria-label="已掌握" title="已掌握">✓</span> : null}
                     </a></li>

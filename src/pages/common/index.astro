@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../lib/site-paths';
 import Base from '../../layouts/Base.astro';
 import { getBasics } from '../../lib/catalog';
 const entries = await getBasics();
@@ -7,7 +8,7 @@ const entries = await getBasics();
   <div class="shell common">
     <h1>基础速查</h1>
     <ul class="problem-list basic-list">
-      {entries.map(({ id, data }) => <li><a href={`/common/${id}/`}>{data.title}</a></li>)}
+      {entries.map(({ id, data }) => <li><a href={sitePath(`/common/${id}/`)}>{data.title}</a></li>)}
     </ul>
   </div>
 </Base>
