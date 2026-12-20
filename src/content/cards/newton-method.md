@@ -1,6 +1,6 @@
 ---
 title: "Newton 方法"
-aliases: ["牛顿法", "Newton步"]
+aliases: ["牛顿法", "Newton步", "Newton 步", "Newton 法", "Newton"]
 category: "optimization"
 summary: "最小化当前局部二次模型，用曲率校正梯度各方向的尺度。"
 source: "S3.1–3.2 · PDF 第 30–34 页"

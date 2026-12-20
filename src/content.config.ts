@@ -8,6 +8,7 @@ const problems = defineCollection({
   schema: z.object({
     title: z.string().min(1),
     chapter: chapters,
+    difficulty: z.number().int().min(1).max(5),
     order: z.number().int().positive(),
     source: z.string().min(1),
     summary: z.string().min(1),

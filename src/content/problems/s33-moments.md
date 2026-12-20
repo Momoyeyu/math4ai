@@ -2,43 +2,56 @@
 title: "二阶矩、方差与批量平方"
 chapter: "3.3"
 order: 321
+difficulty: 3
 source: "S3.3 · PDF 第 40–41 页"
-summary: 展开随机梯度的平方，区分平均平方、方差和 Hessian。
+summary: 先展开标量平方，再把批量外积展开为同样本项和跨样本项。
 basics: ["derivatives", "gradient-descent"]
 ---
 
 ## 题目
 
-$g=\mu+\zeta,E\zeta=0,\operatorname{Var}\zeta=1$。求二阶矩和方差。再对均值 $\mu$、协方差 $\Sigma$ 的独立向量梯度比较批量均值外积与外积均值。
+1. 固定参数，设标量梯度为 $g=\mu+\zeta$，$E\zeta=0,\operatorname{Var}(\zeta)=1$，求 $E[g^2]$ 与 $\operatorname{Var}(g)$。
+2. 设独立同分布的向量梯度 $g^{(b)}$ 均值为 $\mu$、协方差为 $\Sigma$，令 $\bar g_B=B^{-1}\sum_{b=1}^Bg^{(b)}$，比较 $E[\bar g_B\bar g_B^\top]$ 和 $E[B^{-1}\sum_bg^{(b)}g^{(b)\top}]$。说明 Adam 用哪种统计量。
 
 ## 解题过程
 
-标量题中 $E[g^2]=E[(\mu+\zeta)^2]=\mu^2+2\mu E\zeta+E\zeta^2=\mu^2+1$，而 $\operatorname{Var}(g)=1$。
+### 1. 分开标量均值、平方均值与方差
 
-
-若随机梯度 $g$ 的均值为 $\mu$，则
-
+$Eg=\mu$。又 $E\zeta^2=\operatorname{Var}(\zeta)+(E\zeta)^2=1$，所以
 $$
-\mathbb E[g^2]=\mu^2+\operatorname{Var}(g).
+E[g^2]=E[\mu^2+2\mu\zeta+\zeta^2]=\mu^2+1.
 $$
 
-RMSProp 平均的是 $g^2$，所以追踪的是**非中心二阶矩**，分母是均方根 RMS。要估计方差，还需扣除均值平方；它不是标准差。沿训练轨迹，参数不断变化，这个历史平均还混合了不同参数点的统计量。
+而 $\operatorname{Var}(g)=E[(g-Eg)^2]=E\zeta^2=1$。均方根为 $\sqrt{\mu^2+1}$，标准差为1，不是一回事。
 
+### 2. 由协方差还原单样本外积
 
-在固定参数处，设独立样本梯度 $\boldsymbol g^{(b)}$ 的均值为 $\boldsymbol\mu$、协方差为 $\boldsymbol\Sigma$。小批量平均梯度 $\overline{\boldsymbol g}_B=B^{-1}\sum_b\boldsymbol g^{(b)}$ 满足
+向量协方差定义为 $\Sigma=E[(g-\mu)(g-\mu)^\top]$。展开并用 $Eg=\mu$ 得 $E[gg^\top]=\Sigma+\mu\mu^\top$。
 
-$$
-\mathbb E[\overline{\boldsymbol g}_B\overline{\boldsymbol g}_B^\top]=\boldsymbol\mu\boldsymbol\mu^\top+\frac{\boldsymbol\Sigma}B,
-$$
-
-而
+### 3. 平均梯度的外积含跨样本项
 
 $$
-\mathbb E\left[\frac1B\sum_b\boldsymbol g^{(b)}\boldsymbol g^{(b)\top}\right]=\boldsymbol\mu\boldsymbol\mu^\top+\boldsymbol\Sigma.
+E[\bar g_B\bar g_B^\top]=\frac1{B^2}\sum_{b=1}^B\sum_{c=1}^BE[g^{(b)}g^{(c)\top}].
 $$
 
-Adam 使用小批量平均梯度的逐元素平方，其噪声项受 $B$ 影响。因而不能仅凭“梯度外积”就把 Adam 的二阶矩称为经验 Fisher 的对角线；两者的采样、平均方式和历史依赖不同。
+当 $b=c$，共有 $B$ 项，每项为 $\Sigma+\mu\mu^\top$。当 $b\ne c$，独立性给出 $E[g^{(b)}g^{(c)\top}]=\mu\mu^\top$，共有 $B(B-1)$ 项。因此
+$$
+E[\bar g_B\bar g_B^\top]=\frac{B\Sigma+B^2\mu\mu^\top}{B^2}=\mu\mu^\top+\Sigma/B.
+$$
+
+### 4. 先算外积再平均没有抵消噪声项
+
+期望的线性性直接给出
+$$
+\begin{aligned}
+E\left[\frac1B\sum_bg^{(b)}g^{(b)\top}\right]
+&=\frac1B\sum_b(\Sigma+\mu\mu^\top)\\
+&=\Sigma+\mu\mu^\top.
+\end{aligned}
+$$
+Adam 使用批量平均梯度的逐坐标平方，即第 3 步外积的对角线；其期望坐标值为 $\mu_i^2+\Sigma_{ii}/B$。它不是第 4 步逐样本平方平均，也不能直接据此叫作经验 Fisher 对角线。
+训练沿不同参数点做EMA，还会混合不同时刻统计量；以上等式比较的是固定参数处的抽样。
 
 ## 考场自查
 
-核对初始化、步长与矩阵正定条件；把结果代回原更新式。
+补充换数：一维 $\mu=2,\Sigma=1,B=4$，平均梯度平方期望为4.25，逐样本平方平均期望为5。若 $B=1$，两种结果必须相等。

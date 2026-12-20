@@ -2,102 +2,71 @@
 title: "双阱函数：Newton、正定修正与回溯"
 chapter: "3.1–3.2"
 order: 309
+difficulty: 4
 source: "S3.1–3.2 · PDF 第 33、36–38、42 页"
-summary: 算出 Newton 如何走向极大点，再用正定修正和回溯改步长。
+summary: 先求一阶、二阶导数，分别代入 Newton 方程和 Armijo 两边。
 basics: ["derivatives", "gradient-descent"]
 ---
 
 ## 题目
 
-$q(x)=\frac14(x^2-1)^2$。从 $1.4$ 出发计算 Newton 迭代；从 $0.2$ 出发复算失败的 Newton 步，以 $B=H+1$ 修正，再用 $c=10^{-4},\beta=0.5$ 做 Armijo 回溯。
+给定 $q(x)=\frac14(x^2-1)^2$。
+
+1. 从 $x_0=1.4$ 做 Newton 迭代，核对第 2、4 步。
+2. 从 $x=0.2$ 计算原 Newton 位移及损失变化。
+3. 改用 $B=H+1$，求修正位移，再以 $c=10^{-4},\beta=0.5$ 做一次回溯：从 $\alpha=1$ 开始，不满足 Armijo 条件则乘 $0.5$。
 
 ## 解题过程
 
+### 1. 先把需要的导数算齐
 
-设 $\nabla f(\boldsymbol x_\star)=0$、$\nabla^2f(\boldsymbol x_\star)\succ0$，且 Hessian 在其附近 Lipschitz 连续。初值充分接近时，精确 Newton 迭代满足
-
+链式法则给出 $g(x)=q'(x)=\frac14\cdot2(x^2-1)\cdot2x=x(x^2-1)$，再求导得 $H(x)=3x^2-1$。
+Newton 步满足 $Hp=-g$，所以
 $$
-\|\boldsymbol x_{t+1}-\boldsymbol x_\star\|\le C\|\boldsymbol x_t-\boldsymbol x_\star\|^2.
-$$
-
-“二次”指误差平方关系，不是目标必须为二次函数。当误差很小时，下一步通常能显著增加有效数字。
-
-**证明思路。** 令 $\boldsymbol e=\boldsymbol x-\boldsymbol x_\star$，由梯度积分公式
-
-$$
-\boldsymbol g(\boldsymbol x)=\int_0^1\boldsymbol H(\boldsymbol x_\star+s\boldsymbol e)\boldsymbol e\,ds.
+x^+=x-\frac{x(x^2-1)}{3x^2-1}=\frac{2x^3}{3x^2-1}.
 $$
 
-Newton 更新后
+### 2. 从 1.4 连续代入
 
+第一步 $g=1.4(0.96)=1.344,H=4.88$，所以 $x_1=1.4-1.344/4.88\approx1.12459016$。继续把新值代回同一公式：
+
+| 步数 | 位置 | 与 1 的误差 |
+|---|---|---|
+|0|1.4|0.4|
+|1|1.12459016|0.12459016|
+|2|1.01805086|0.01805086|
+|3|1.00046901|0.00046901|
+|4|1.00000033|约 $3.30\times10^{-7}$|
+
+这里逼近极小点1；在它附近 $H(1)=2>0$，且 Hessian 光滑，符合局部二次收敛条件。
+
+### 3. 从 0.2 复算失败的 Newton 步
+
+$g=0.2(0.04-1)=-0.192,H=3(0.04)-1=-0.88$。
 $$
-\boldsymbol e^+=\boldsymbol H(\boldsymbol x)^{-1}\int_0^1\left[\boldsymbol H(\boldsymbol x)-\boldsymbol H(\boldsymbol x_\star+s\boldsymbol e)\right]\boldsymbol e\,ds.
-$$
-
-若附近 $\|\boldsymbol H^{-1}\|\le K$、Hessian 的 Lipschitz 常数为 $M$，则 $\|\boldsymbol e^+\|\le KM\|\boldsymbol e\|^2/2$。取足够小邻域即可让迭代保持在其中并收敛。
-
-**例：双阱函数。**
-
-$$
-q(x)=\frac14(x^2-1)^2,\qquad q'(x)=x(x^2-1),\qquad q''(x)=3x^2-1.
-$$
-
-Newton 迭代为
-
-$$
-x^+=x-\frac{x(x^2-1)}{3x^2-1}.
-$$
-
-从 $x_0=1.4$ 出发，$x_2\approx1.01805$，$x_4\approx1.00000033$，很快接近局部极小点 1。远离极小点时，这个保证不适用。
-
-
-仍看双阱函数，从 $x=0.2$ 出发：
-
-$$
-g=-0.192,\qquad H=-0.88,\qquad p_N=-g/H\approx-0.21818.
+\begin{aligned}
+p_N&=-\frac{-0.192}{-0.88}=-\frac{12}{55}\approx-0.21818,\\
+x^+&=\frac15-\frac{12}{55}=-\frac1{55}\approx-0.01818.
+\end{aligned}
 $$
 
-新点 $x^+\approx-0.01818$，损失由 $0.2304$ 升到约 $0.249835$。由于 $H<0$，局部二次模型开口向下；Newton 方程找到的是模型的极大点，参数被推向中间的山顶。
+原损失 $q(0.2)=0.96^2/4=0.2304$；新损失约 $0.249834738$，上升了。原因是 $H<0$，本地二次模型开口向下，解导数等于零找到的是模型极大点。
 
+### 4. 正定修正后重新求方向
 
-用
+取 $B=H+1=0.12>0$，故 $p=-g/B=0.192/0.12=1.6$。方向导数 $gp=(-0.192)(1.6)=-0.3072<0$，是下降方向。
 
-$$
-\boldsymbol B=\boldsymbol H+\lambda\boldsymbol I\succ0,\qquad\boldsymbol B\boldsymbol p=-\boldsymbol g
-$$
+### 5. 把实际损失与 Armijo 右边逐次比较
 
-代替原 Newton 方程。由于特征值全部平移 $\lambda$，需要取 $\lambda\ge0$ 且
+条件是 $q(x+\alpha p)\le q(x)+c\alpha gp$。本题右边为 $0.2304-0.00003072\alpha$。
 
-$$
-\lambda>-\lambda_{\min}(\boldsymbol H).
-$$
+| $\alpha$ | 新点 | 实际损失 | 允许上界 | 判定 |
+|---|---|---|---|---|
+|1|1.8|1.2544|0.23036928|拒绝|
+|0.5|1|0|0.23038464|接受|
 
-若原 Hessian 已正定，可以取 $\lambda=0$。仅仅说“加个正数”不够，平移量必须超过负曲率的幅度。只要 $\boldsymbol g\ne0$，
-
-$$
-\boldsymbol g^\top\boldsymbol p=-\boldsymbol g^\top\boldsymbol B^{-1}\boldsymbol g<0.
-$$
-
-双阱例取 $\lambda=1$，则 $B=0.12$、$p=1.6$。方向已经下降，但全步跳到 $1.8$，损失反而变为 $1.2544$。因此还要控制距离。
-
-
-给定下降方向 $\boldsymbol p$，寻找满足 **Armijo 充分下降条件**的 $\alpha$：
-
-$$
-f(\boldsymbol x+\alpha\boldsymbol p)\le f(\boldsymbol x)+c\alpha\boldsymbol g^\top\boldsymbol p,\qquad0<c<1.
-$$
-
-从 $\alpha=1$ 开始，失败就乘上 $0<\beta<1$，逐次缩短。这叫回溯线搜索。右边要求实际下降量至少达到一阶预测下降量的比例 $c$。
-
-课件取 $c=10^{-4},\beta=0.5$：
-
-| $\alpha$ | 新位置 $0.2+1.6\alpha$ | $q$ 值 | 判定 |
-|---|---|---|---|
-| 1 | 1.8 | 1.2544 | 拒绝 |
-| 0.5 | 1 | 0 | 接受 |
-
-可微性保证 $f(\boldsymbol x+\alpha\boldsymbol p)=f(\boldsymbol x)+\alpha\boldsymbol g^\top\boldsymbol p+o(\alpha)$。因 $\boldsymbol g^\top\boldsymbol p<0$，充分小的正步长一定满足 Armijo 条件。
+因此本次更新采用半步，落到1。正定修正改变方向，回溯控制沿该方向走多远。
 
 ## 考场自查
 
-核对初始化、步长与矩阵正定条件；把结果代回原更新式。
+检验 $Bp=0.12\times1.6=0.192=-g$。Armijo 右边必须小于原损失，因为 $gp<0$；若算出了更大的上界，符号写错了。

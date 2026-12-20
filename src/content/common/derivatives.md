@@ -8,6 +8,8 @@ summary: 从一元求导恢复到多元求导，能检查梯度和 Hessian 里�
 
 常数求导得 0。$(x^n)'=nx^{n-1}$，$(e^x)'=e^x$，$(\ln x)'=1/x$（$x>0$）。求和逐项求导，乘积用 $(uv)'=u'v+uv'$。
 
+例如 $-3x^2+5x-7$，三项的导数分别是 $-3\cdot2x$、$5$ 和 $0$，相加得到 $-6x+5$。
+
 复合函数先对外层求导，再乘内层导数。比如 $(e^{-x^2})'=e^{-x^2}(-2x)$。如果有多个支路，把每条路径上的导数相乘，再把路径结果相加。
 
 ## 偏导、梯度和 Jacobian
@@ -16,7 +18,13 @@ summary: 从一元求导恢复到多元求导，能检查梯度和 Hessian 里�
 $$
 \nabla f=(2x+y,\ x+4y)^\top.
 $$
-向量函数的 Jacobian 用行排输出、列排输入。外函数是标量时，列梯度满足 $\nabla_x f=J_g^\top\nabla_g f$。课件如使用转置布局，先看维度再乘。
+课件的 Jacobian 矩阵把输入排成行、输出排成列。设 $u=g(x)$ 有三个输入、两个输出，$J$ 就是三行两列。若外层是标量 $f(u)$，链式法则写成
+
+$$
+\underbrace{\nabla_x f}_{3\times1}
+=\underbrace{J}_{3\times2}\underbrace{\nabla_u f}_{2\times1},
+\quad J_{ij}=\frac{\partial u_j}{\partial x_i}.
+$$
 
 ## 二阶求导
 

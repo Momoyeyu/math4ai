@@ -5,20 +5,29 @@ import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import KnowledgeArticle from '../../components/KnowledgeArticle.astro';
 import StudyTools from '../../components/StudyTools';
-import { chapters, getBasics, getProblems } from '../../lib/catalog';
+import StudyPager from '../../components/StudyPager';
+import Difficulty from '../../components/Difficulty';
+import Gram from '../../components/examples/Gram';
+import Descent from '../../components/examples/Descent';
+import Stationary from '../../components/examples/Stationary';
+import Projection from '../../components/examples/Projection';
+import Practice from '../../components/Practice';
+import { practice } from '../../lib/practice';
+import { chapters, getBasics, getProblems, reviewLessons } from '../../lib/catalog';
+import type { Lesson } from '../../lib/review';
 
 export const getStaticPaths = (async () => {
   const [problems, basics] = await Promise.all([getProblems(), getBasics()]);
   const basicsById = new Map(basics.map(entry => [entry.id, entry.data.title]));
-  return problems.map((entry, index) => ({
+  const lessons = reviewLessons(problems);
+  return problems.map(entry => ({
     params: { id: entry.id },
     props: {
       entry,
-      previous: problems[index - 1],
-      next: problems[index + 1],
+      lessons,
       links: entry.data.basics.map(id => {
         const title = basicsById.get(id);
-        if (!title) throw new Error(`题目 ${entry.id} 引用了不存在的基础文章 ${id}`);
+        if (!title) throw new Error('基础速查不存在 ' + id);
         return { id, title };
       }),
     },
@@ -27,42 +36,64 @@ export const getStaticPaths = (async () => {
 
 interface Props {
   entry: CollectionEntry<'problems'>;
-  previous?: CollectionEntry<'problems'>;
-  next?: CollectionEntry<'problems'>;
+  lessons: Lesson[];
   links: { id: string; title: string }[];
 }
 
-const { entry, previous, next, links } = Astro.props;
+const { entry, lessons, links } = Astro.props;
 const { Content, headings } = await render(entry);
-const { title, chapter, summary, source } = entry.data;
+const { title, chapter, summary, source, difficulty } = entry.data;
 const chapterTitle = chapters.find(item => item.id === chapter)?.title;
+const item = practice[entry.id];
 ---
 <Base title={title} current="problems" description={summary}>
   <div class="shell reading">
-    <div class="breadcrumbs"><a href={sitePath(`/#chapter-${chapter}`)}><span aria-hidden="true">←</span> {chapterTitle}</a></div>
+    <div class="breadcrumbs">
+      <a href={sitePath('/?view=chapter#chapter-' + chapter)}><span aria-hidden="true">←</span> {chapterTitle}</a>
+      <a class="back-to-review" data-review-home hidden>返回列表</a>
+    </div>
     <div class="reading-grid">
       <header class="article-header">
         <h1>{title}</h1>
-        <p class="source-note">{source}</p>
+        <div class="lesson-meta"><Difficulty level={difficulty} /><span class="source-note">{source}</span></div>
       </header>
       <aside class="contents">
         <nav aria-label="本题目录">
-          {headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
-          <a href="#ask">复习操作</a>
+          {headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => <a href={'#' + slug}>{text}</a>)}
+          {item && <a href="#practice">随堂练习</a>}
+          <a href="#ask">提问与进度</a>
         </nav>
         {links.length ? <nav class="prereqs" aria-label="基础速查">
           <h2>基础速查</h2>
-          {links.map(({ id, title }) => <a href={sitePath(`/common/${id}/`)}>{title}</a>)}
+          {links.map(({ id, title }) => <a href={sitePath('/common/' + id + '/')}>{title}</a>)}
         </nav> : null}
       </aside>
       <article class="article">
-        <KnowledgeArticle><Content /></KnowledgeArticle>
+        <KnowledgeArticle hint={summary}>
+          <Content />
+          <Fragment slot="example">
+            {entry.id === 's2-stationary' && <Stationary client:visible />}
+            {entry.id === 's34-gram-exercise' && <Gram client:visible />}
+            {entry.id === 's1-pca-centering' && <Projection client:visible />}
+            {entry.id === 's33-sheet-31' && <Descent client:visible />}
+          </Fragment>
+        </KnowledgeArticle>
+        {item && <Practice client:visible item={item} />}
         <StudyTools client:visible id={entry.id} title={title} source={source} reference={Astro.url.pathname} />
-        <nav class="pagination" aria-label="相邻例题">
-          {previous ? <a href={sitePath(`/problems/${previous.id}/`)}><span>上一题</span>{previous.data.title}</a> : <div />}
-          {next ? <a href={sitePath(`/problems/${next.id}/`)}><span>下一题</span>{next.data.title}</a> : <a href={sitePath('/')}>返回题库</a>}
-        </nav>
+        <StudyPager client:load id={entry.id} chapters={chapters} lessons={lessons} />
       </article>
     </div>
   </div>
 </Base>
+<script>
+  import { sitePath } from '../../lib/site-paths';
+  import { filterSearch, readFilters, views } from '../../lib/review';
+  const home = document.querySelector<HTMLAnchorElement>('[data-review-home]');
+  if (home && location.search) {
+    const filters = readFilters(location.search, 'chapter');
+    const slug = location.pathname.split('/').filter(Boolean).pop();
+    home.href = sitePath() + filterSearch(filters) + (filters.todo ? '' : '#lesson-' + slug);
+    home.textContent = '返回' + views[filters.view];
+    home.hidden = false;
+  }
+</script>

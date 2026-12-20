@@ -2,89 +2,69 @@
 title: "曲率、条件数与最优固定学习率"
 chapter: "3.1–3.2"
 order: 307
+difficulty: 3
 source: "S3.1–3.2 · PDF 第 24–29、42 页"
-summary: 分别计算最陡和最平的特征方向，让两个最坏收缩因子一样大。
+summary: 先写两方向的公比，再取绝对值较大的那个作为最坏收缩因子。
 basics: ["derivatives", "gradient-descent"]
 ---
 
 ## 题目
 
-$H=\operatorname{diag}(1,16)$。求方向曲率、条件数、等高线半轴比、最优固定步长；求 $\eta=0.1$ 时误差范数与函数差的收缩因子。
+对 $f(x)=\frac12(x_1^2+16x_2^2)$、$x_0=(3,1.5)$，求：
+
+1. 单位方向 $v=(\cos\theta,\sin\theta)$ 上的曲率，条件数及等高线半轴比。
+2. 最优固定步长及对应的最坏收缩因子。
+3. 证明 $\eta=0.1$ 时 $x_t=(3(0.9)^t,1.5(-0.6)^t)$，分别给出误差范数与函数差的最坏收缩因子（第 42 页第 1 问）。
 
 ## 解题过程
 
-采用初值 $x_0=(3,1.5)^\top$。在一般正定情形记 $H=Q\Lambda Q^\top$，$\mu=\lambda_{\min}(H)$，$L=\lambda_{\max}(H)$。
+### 1. 从二阶导数读出曲率
 
-
-固定单位向量 $\boldsymbol v$，沿直线定义 $\phi(t)=f(\boldsymbol x+t\boldsymbol v)$。链式法则给出
-
+$H=\nabla^2f=\operatorname{diag}(1,16)$。沿单位方向令 $\phi(t)=f(x+tv)$，链式法则给出 $\phi''(0)=v^\top Hv$，所以
 $$
-\phi'(0)=\boldsymbol g^\top\boldsymbol v,\qquad
-\boxed{\phi''(0)=\boldsymbol v^\top\boldsymbol H\boldsymbol v}.
+v^\top Hv=\cos^2\theta+16\sin^2\theta.
 $$
 
-因此 $\boldsymbol v^\top\boldsymbol H\boldsymbol v$ 就是这个方向上的曲率。必须指定 $\|\boldsymbol v\|_2=1$，才能公平比较不同方向；否则把向量放大两倍，二次型会放大四倍。
+最小曲率 $\mu=1$，最大曲率 $L=16$，条件数为 $\kappa=L/\mu=16$。
+等高线 $x_1^2+16x_2^2=2a$（$a>0$）的半轴为 $\sqrt{2a}$ 和 $\sqrt{2a}/4$，比值为4，而不是16。
 
-对二次函数 $f(x)=\frac12(x_1^2+16x_2^2)$
+### 2. 让最坏两个方向一样快
 
+一般正定二次函数在特征方向上的公比是 $1-\eta\lambda_i$。本题误差范数的最坏收缩因子为
 $$
-f(\boldsymbol x)=\frac12(x_1^2+16x_2^2),\qquad\boldsymbol H=\operatorname{diag}(1,16),
-$$
-
-取 $\boldsymbol v=(\cos\theta,\sin\theta)^\top$，得到
-
-$$
-\boldsymbol v^\top\boldsymbol H\boldsymbol v=\cos^2\theta+16\sin^2\theta.
+\rho(\eta)=\max\{|1-\eta|,|1-16\eta|\}.
 $$
 
-最平缓方向的曲率为 1，最陡方向为 16。
-
-
-记
-
+小步长时平缓方向更慢；再加大步长，陡方向的负公比幅度会变大。最低的最坏值在两端幅度相等处：
 $$
-\mu=\lambda_{\min}(\boldsymbol H)>0,\qquad L=\lambda_{\max}(\boldsymbol H),\qquad
-\boxed{\kappa(\boldsymbol H)=\frac L\mu}.
+1-\eta=16\eta-1\quad\Longrightarrow\quad\eta_\star=2/17.
 $$
 
-这是正定 Hessian 的谱条件数。大特征值限制可用步长，小特征值对应移动缓慢的方向；两者相差越大，普通 GD 越难兼顾。
+它落在稳定区间 $(0,1/8)$ 内；此时两公比为 $15/17,-15/17$，故 $\rho_\star=15/17$。一般形式是 $\eta_\star=2/(L+\mu)$。
 
-等高线 $\sum_i\lambda_i z_i^2=2c$ 的第 $i$ 条半轴长为 $\sqrt{2c/\lambda_i}$，所以最长与最短半轴之比是 $\sqrt\kappa$。二次函数 $f(x)=\frac12(x_1^2+16x_2^2)$ $\kappa=16$，半轴比为 4。
+### 3. 写出指定步长的通项与范数界
 
-> **❓ 非凸 Hessian 有负特征值时，也能直接用 $L/\mu$ 吗？**
->
-> 本节把 $\mu$ 当作正的最小曲率，用它讨论收缩速度；这要求 $\boldsymbol H\succ0$。非凸问题的负曲率和零曲率要另行分析，不能沿用这个收敛解释。
-
-
-误差范数满足
-
+$\eta=0.1$ 时 $x_{t+1,1}=0.9x_{t,1}$、$x_{t+1,2}=-0.6x_{t,2}$，以题给初值递推即得所要求通项。
+最优点为0，因此误差向量就是 $x_t$。平方范数满足
 $$
-\|\boldsymbol x_{t+1}-\boldsymbol x_\star\|_2\le\rho(\eta)\|\boldsymbol x_t-\boldsymbol x_\star\|_2,\qquad
-\rho(\eta)=\max_i|1-\eta\lambda_i|.
+\|x_{t+1}\|_2^2=0.81x_{t,1}^2+0.36x_{t,2}^2\le0.81\|x_t\|_2^2.
 $$
 
-在稳定区间 $0<\eta<2/L$ 中，最坏方向来自曲率区间的两个端点。最佳平衡是
+开方得范数最坏因子 $0.9$。
 
+### 4. 函数差要比较平方项
+
+最优函数值为0，且
 $$
-1-\eta\mu=\eta L-1.
-$$
-
-解得
-
-$$
-\boxed{\eta_\star=\frac2{L+\mu},\qquad\rho_\star=\frac{\kappa-1}{\kappa+1}}.
-$$
-
-误差范数的最坏收缩因子是 $\rho$；由于函数差是各方向误差的平方加权和，其最坏收缩因子是 $\rho^2$。这两个量要分清。
-
-二次函数 $f(x)=\frac12(x_1^2+16x_2^2)$中 $\eta_\star=2/17$、$\rho_\star=15/17$。若采用课件的 $\eta=0.1$，则
-
-$$
-\boldsymbol x_t=\begin{bmatrix}3(0.9)^t\\1.5(-0.6)^t\end{bmatrix}.
+\begin{aligned}
+f(x_{t+1})&=\tfrac12(0.81x_{t,1}^2+16\cdot0.36x_{t,2}^2)\\
+&\le\tfrac{0.81}{2}(x_{t,1}^2+16x_{t,2}^2)\\
+&=0.81 f(x_t).
+\end{aligned}
 $$
 
-第 10 步 $x_{10,1}\approx1.0460$，$x_{10,2}\approx0.00907$。误差范数的最坏收缩因子为 $0.9$，函数差的最坏收缩因子为 $0.81$。
+所以函数差最坏因子为 $0.81$。当误差只在第一方向时两种界都取等号，因而确实是最坏因子。最优步长下函数差因子则为 $(15/17)^2$。
 
 ## 考场自查
 
-核对初始化、步长与矩阵正定条件；把结果代回原更新式。
+$\theta=45^\circ$ 时曲率为8.5。$t=10$ 时位置约为 $(1.046035,0.009070)$。若 $\eta=0.13$，最坏幅度为1.08，应判发散。

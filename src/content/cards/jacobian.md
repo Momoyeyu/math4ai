@@ -2,14 +2,35 @@
 title: "Jacobian 矩阵"
 aliases: ["Jacobian", "雅可比矩阵", "Jacobian 矩阵"]
 category: calculus
-summary: "把向量函数局部近似成矩阵乘法；行对应输出，列对应输入。"
-source: "S2 · PDF 第 43–50 页"
+summary: "课件把输入排成行、输出排成列。每一列是一个输出的梯度。三项输入、两项输出就写三行两列。"
+source: "S2 · PDF 第 44–50 页"
 formula: |-
-  J_{g\circ f}(x)=J_g(f(x))J_f(x)
+  J_{ij}=\frac{\partial y_j}{\partial x_i},\quad \nabla_x f=J\nabla_y f
 ---
 
-对 $f:\mathbb R^n\to\mathbb R^m$，定义 $J_{ij}=\partial f_i/\partial x_j$，故 J 为 $m\times n$，且 $f(x+h)\approx f(x)+Jh$。
+## 先看行和列
 
-例如 $f(x,y)=(x+y,xy)^\top$，$J=\begin{bmatrix}1&1\\y&x\end{bmatrix}$。在 $(1,2)$，微小输入 $(a,b)$ 对应输出变化约 $(a+b,2a+b)$。
+设 $y=g(x)$，有 $n$ 个输入、$m$ 个输出。课件采用分母布局，$J=\partial y/\partial x$ 是 $n\times m$ 矩阵。对线性映射 $y=Ax$，每个输出的系数原本是 $A$ 的一行，抄成一列后得到 $J=A^\top$。
 
-标量损失的链式法则为 $\nabla_x L=J_f^\top\nabla_fL$。课件分母布局 $\partial f/\partial x$ 是上述 J 的转置，先检查形状。若 f 连续可微且方形 J 在一点可逆，局部逆存在，且 $J_{f^{-1}}(f(x))=J_f(x)^{-1}$。
+例如 $u=x+y,\ v=xy$。先对 $x$ 求两个偏导，再对 $y$ 求两个偏导。
+
+$$
+J=\begin{bmatrix}u_x&v_x\\u_y&v_y\end{bmatrix}
+ =\begin{bmatrix}1&y\\1&x\end{bmatrix}.
+$$
+
+## 怎样用它算复合函数
+
+若 $f=u^2+v^2$，外层梯度为 $(2u,2v)^\top$。矩阵的每一行把两条路径的贡献相加。
+
+$$
+\begin{bmatrix}f_x\\f_y\end{bmatrix}
+=J\begin{bmatrix}2u\\2v\end{bmatrix}
+=\begin{bmatrix}2u+2vy\\2u+2vx\end{bmatrix}.
+$$
+
+有些教材将输出排成行，写出的矩阵就是这里的 $J^\top$。按本课约定，输入发生微小变化 $h$ 时，输出变化近似为 $J^\top h$。
+
+## 逆映射
+
+若 $g$ 在某点附近连续可微，且该点的 $J$ 是可逆方阵，则 $g$ 在该点附近有局部逆。将 $g^{-1}(g(x))=x$ 代入链式法则得 $J_g(x)J_{g^{-1}}(g(x))=I$，所以逆映射在对应点的雅可比矩阵是 $J_g(x)^{-1}$。

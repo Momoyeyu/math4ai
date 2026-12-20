@@ -2,72 +2,59 @@
 title: "换单位与预条件的稳定区间"
 chapter: "3.1–3.2"
 order: 302
-source: "S3.1–3.2 · PDF 第 8、14–19；42 页"
-summary: 先把换坐标后的更新映回原坐标，再比较不同预条件系数。
+difficulty: 4
+source: "S3.1–3.2 · PDF 第 8、14–19、42 页"
+summary: 把预条件矩阵乘入梯度，直接读取两个坐标的公比。
 basics: ["derivatives", "gradient-descent"]
 ---
 
 ## 题目
 
-对 $H=\operatorname{diag}(1,16)$，先令 $x=Az,A=\operatorname{diag}(1,1/4)$；再研究独立给定的 $P=\operatorname{diag}(1,c)$。求更新式、稳定步长、最佳 $c$，并计算 $c=1/4,\eta=0.4$ 与 $c=1/16,\eta=1$。
+沿用 $f(x)=\frac12(x_1^2+16x_2^2)$、$x_0=(3,1.5)$、$H=\operatorname{diag}(1,16)$。
+
+1. 令 $x=Az,A=\operatorname{diag}(1,1/4)$，求新目标及映回原坐标的更新。
+2. 独立给定 $P=\operatorname{diag}(1,c),c>0$，求稳定步长与有效条件数最小的 $c$（第 42 页第 2 问）。
+3. 计算 $c=1/4,\eta=0.4$ 的轨迹；再计算 $c=1/16,\eta=1$ 的一步结果（第 19 页第 4 问）。
 
 ## 解题过程
 
+### 1. 代入换坐标公式
 
-令 $\boldsymbol x=\boldsymbol A\boldsymbol z$，$\boldsymbol A$ 可逆，并记 $\widetilde f(\boldsymbol z)=f(\boldsymbol A\boldsymbol z)$。由链式法则，
-
+$x_1=z_1,x_2=z_2/4$，所以 $\widetilde f(z)=\frac12(z_1^2+16z_2^2/16)=\frac12(z_1^2+z_2^2)$。
+链式法则给出 $\nabla_z\widetilde f=A^\top\nabla_xf$。在新坐标更新后乘回 $A$：
 $$
-\nabla_{\boldsymbol z}\widetilde f=\boldsymbol A^\top\nabla_{\boldsymbol x}f.
-$$
-
-在 $\boldsymbol z$ 坐标里做普通 GD，再映回原坐标：
-
-$$
-\boldsymbol z^+=\boldsymbol z-\eta\boldsymbol A^\top\boldsymbol g,
-\qquad\boldsymbol x^+=\boldsymbol A\boldsymbol z^+=\boldsymbol x-\eta\boldsymbol A\boldsymbol A^\top\boldsymbol g.
+x^+=A(z-\eta A^\top\nabla f)=x-\eta AA^\top\nabla f.
 $$
 
-所以参数变换等价于原空间中的**预条件更新**：
+因此换坐标对应 $P=AA^\top=\operatorname{diag}(1,1/16)$，不是 $\operatorname{diag}(1,1/4)$。
 
+### 2. 对一般的 c 求稳定范围
+
+$Pg=(x_1,16cx_2)$，故
 $$
-\boxed{\boldsymbol x^+=\boldsymbol x-\eta\boldsymbol P\boldsymbol g},\qquad\boldsymbol P=\boldsymbol A\boldsymbol A^\top\succ0.
-$$
-
-对二次函数 $f(x)=\frac12(x_1^2+16x_2^2)$取 $\boldsymbol A=\operatorname{diag}(1,1/4)$，就有 $\widetilde f(\boldsymbol z)=\frac12(z_1^2+z_2^2)$，狭长椭圆变成圆。对应的预条件矩阵是 $\boldsymbol P=\operatorname{diag}(1,1/16)$，因为这里乘的是 $\boldsymbol A\boldsymbol A^\top$。
-
-
-若 $\boldsymbol H\succ0$ 且 $\boldsymbol P$ 固定，用 $\boldsymbol z=\boldsymbol P^{-1/2}(\boldsymbol x-\boldsymbol x_\star)$ 变换后，迭代矩阵变成对称的
-
-$$
-\boldsymbol I-\eta\widetilde{\boldsymbol H},\qquad
-\widetilde{\boldsymbol H}=\boldsymbol P^{1/2}\boldsymbol H\boldsymbol P^{1/2}.
+x_{t+1,1}=(1-\eta)x_{t,1},\quad x_{t+1,2}=(1-16c\eta)x_{t,2}.
 $$
 
-稳定区间为
-
+要求两个公比绝对值均小于1，得到
 $$
-\boxed{0<\eta<\frac2{\lambda_{\max}(\widetilde{\boldsymbol H})}}.
-$$
-
-二次函数 $f(x)=\frac12(x_1^2+16x_2^2)$取 $\boldsymbol P=\operatorname{diag}(1,1/4)$，有效 Hessian 为 $\operatorname{diag}(1,4)$，所以 $\eta<1/2$。取 $\eta=0.4$ 后，两坐标分别乘 $0.6$ 与 $-0.6$；误差的两条方向都以相同幅度收缩。
-
-若改取 $\boldsymbol P=\operatorname{diag}(1,1/16)=\boldsymbol H^{-1}$、$\eta=1$，则直接到原点。这正是下一篇 Newton 方法在正定二次函数上的特例。
-
-
-固定 $\boldsymbol P\succ0$ 后，有效 Hessian 为
-
-$$
-\widetilde{\boldsymbol H}=\boldsymbol P^{1/2}\boldsymbol H\boldsymbol P^{1/2}.
+0<\eta<\min\{2,2/(16c)\}=\frac2{\max(1,16c)}.
 $$
 
-预条件是在改善它的特征值分布。二次函数 $f(x)=\frac12(x_1^2+16x_2^2)$若 $\boldsymbol P=\operatorname{diag}(1,c)$，则有效特征值为 $1,16c$，稳定区间是
-
+有效 Hessian 为 $P^{1/2}HP^{1/2}=\operatorname{diag}(1,16c)$。条件数是最大特征值除以最小特征值：
 $$
-0<\eta<\frac2{\max(1,16c)}.
+\kappa_{\rm eff}=\frac{\max(1,16c)}{\min(1,16c)}\ge1.
 $$
 
-取 $c=1/16$ 时两特征值相等，条件数降为 1。取 $c=1/4$ 时条件数为 4，虽然没有完全拉平，也已经比原来的 16 小。
+两者相等时取到最小值1，所以最佳 $c=1/16$。
+
+### 3. 代入两组数值
+
+$c=1/4$ 时有效曲率为1和4，稳定范围 $0<\eta<1/2$。取 $\eta=0.4$ 得公比 $0.6,-0.6$：
+$$
+x_t=(3(0.6)^t,1.5(-0.6)^t),\qquad x_1=(1.8,-0.9).
+$$
+$c=1/16,\eta=1$ 时两个公比都为零，任意初值一步到原点。
 
 ## 考场自查
 
-核对初始化、步长与矩阵正定条件；把结果代回原更新式。
+若换成 $c=1$，应恢复普通梯度下降的范围 $0<\eta<1/8$。不要把参数变换矩阵 $A$ 直接当成预条件矩阵 $P$。

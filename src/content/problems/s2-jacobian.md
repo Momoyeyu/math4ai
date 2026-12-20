@@ -1,55 +1,79 @@
 ---
-title: "用 Jacobian 求复合函数梯度"
+title: '用 Jacobian 把三条偏导一起算出来'
 chapter: '2'
 order: 50
+difficulty: 2
 source: 'S2 · PDF 第 50 页'
-summary: "明确 Jacobian 的行列含义后使用链式乘法。"
+summary: '先算外层对 u、v 的偏导，再把内层的系数排成三行两列。'
 basics: [derivatives, linear-algebra]
 ---
 
 ## 题目
 
-**例** 对于如下复合函数，借助雅可比矩阵计算 $f$ 对 $x, y, z$ 的偏导数：
+用雅可比矩阵求 $f$ 对 $x,y,z$ 的偏导数。
 
 $$
-f(u, v) = u^2 + v^2, \qquad u = 2x + 3y + z, \qquad v = -4x - 5y + 2z.
+\begin{aligned}
+f(u,v)&=u^2+v^2,\\
+u&=2x+3y+z,\\
+v&=-4x-5y+2z.
+\end{aligned}
 $$
 
 ## 解题过程
 
-**解** 外层梯度：$\dfrac{\partial f}{\partial u} = 2u$，$\dfrac{\partial f}{\partial v} = 2v$。内层是两个线性函数，按分母布局，其雅可比矩阵的行对应 $x, y, z$、列对应 $u, v$，为
+### 1. 先只看 x 这一行
+
+$x$ 会通过 $u$ 和 $v$ 两条路径改变 $f$。每条路径上的导数相乘，再把两条路径相加。
 
 $$
 \begin{aligned}
-\frac{\partial (u, v)}{\partial (x, y, z)} = \begin{bmatrix} \dfrac{\partial u}{\partial x} & \dfrac{\partial v}{\partial x} \\[6pt] \dfrac{\partial u}{\partial y} & \dfrac{\partial v}{\partial y} \\[6pt] \dfrac{\partial u}{\partial z} & \dfrac{\partial v}{\partial z} \end{bmatrix} \\
-= \begin{bmatrix} 2 & -4 \\ 3 & -5 \\ 1 & 2 \end{bmatrix}.
+f_u&=2u,\quad f_v=2v,\\
+u_x&=2,\quad v_x=-4,\\
+f_x&=u_x f_u+v_x f_v\\
+   &=2(2u)-4(2v)=4u-8v.
 \end{aligned}
 $$
 
-将链式法则写成矩阵形式：
+这里 $u_x$ 是 $\partial u/\partial x$ 的简写。把系数 $(2,-4)$ 放在第一行，就可以用矩阵乘法做同一件事。
+
+### 2. 把三个输入排成三行
+
+按课件的分母布局，行对应输入 $x,y,z$，列对应中间量 $u,v$。每一列都是一个中间量的梯度。
+
+$$
+J=\begin{bmatrix}
+u_x&v_x\\u_y&v_y\\u_z&v_z
+\end{bmatrix}
+=\begin{bmatrix}2&-4\\3&-5\\1&2\end{bmatrix}.
+$$
+
+用这个 $3\times2$ 矩阵乘外层的 $2\times1$ 梯度，正好得到三个偏导。
 
 $$
 \begin{aligned}
-\begin{bmatrix} \dfrac{\partial f}{\partial x} \\[6pt] \dfrac{\partial f}{\partial y} \\[6pt] \dfrac{\partial f}{\partial z} \end{bmatrix} = \begin{bmatrix} \dfrac{\partial u}{\partial x} & \dfrac{\partial v}{\partial x} \\[6pt] \dfrac{\partial u}{\partial y} & \dfrac{\partial v}{\partial y} \\[6pt] \dfrac{\partial u}{\partial z} & \dfrac{\partial v}{\partial z} \end{bmatrix}\begin{bmatrix} \dfrac{\partial f}{\partial u} \\[6pt] \dfrac{\partial f}{\partial v} \end{bmatrix} \\
-= \begin{bmatrix} 2 & -4 \\ 3 & -5 \\ 1 & 2 \end{bmatrix}\begin{bmatrix} 2u \\ 2v \end{bmatrix} \\
-= \begin{bmatrix} 4u - 8v \\ 6u - 10v \\ 2u + 4v \end{bmatrix}.
+\begin{bmatrix} f_x\\ f_y\\ f_z\end{bmatrix}
+&=J\begin{bmatrix}2u\\2v\end{bmatrix}\\
+&=\begin{bmatrix}
+2(2u)-4(2v)\\3(2u)-5(2v)\\1(2u)+2(2v)
+\end{bmatrix}
+=\begin{bmatrix}4u-8v\\6u-10v\\2u+4v\end{bmatrix}.
 \end{aligned}
 $$
 
-若把 $u = 2x + 3y + z$、$v = -4x - 5y + 2z$ 代回并整理，可得显式结果：
+### 3. 代回原变量
 
 $$
 \begin{aligned}
-\frac{\partial f}{\partial x} = 40x + 52y - 12z, \\
-\frac{\partial f}{\partial y} = 52x + 68y - 14z, \\
-\frac{\partial f}{\partial z} = -12x - 14y + 10z.
+f_x&=(8x+12y+4z)+(32x+40y-16z)\\
+   &=40x+52y-12z,\\[3pt]
+f_y&=(12x+18y+6z)+(40x+50y-20z)\\
+   &=52x+68y-14z,\\[3pt]
+f_z&=(4x+6y+2z)+(-16x-20y+8z)\\
+   &=-12x-14y+10z.
 \end{aligned}
 $$
-
-读者也可以直接把 $f = (2x+3y+z)^2 + (-4x-5y+2z)^2$ 展开求导验证，结果一致。
-
----
 
 ## 考场自查
 
-检查梯度是列向量；Hessian 对称。若题目要求分类，不能只写“梯度为零”。
+取 $(x,y,z)=(1,0,0)$，得到 $u=2,v=-4$。用第 2 步的矩阵乘 $(4,-8)^\top$，应和第 3 步代数值一样，都是 $(40,52,-12)^\top$。

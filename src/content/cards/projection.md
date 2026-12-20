@@ -1,6 +1,6 @@
 ---
 title: 正交投影
-aliases: [投影系数, 正交投影定理, 投影定理]
+aliases: [投影, 投影系数, 正交投影定理, 投影定理]
 category: linear-algebra
 summary: 投影是直线或子空间中离原向量最近的点。原向量减去投影，得到与该空间垂直的残差。
 formula: |-

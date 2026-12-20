@@ -1,135 +1,114 @@
 ---
-title: "拉格朗日乘数法推导总体 PCA"
+title: '拉格朗日乘数法推导总体 PCA'
 chapter: '2'
 order: 120
+difficulty: 4
 source: 'S2 · PDF 第 113–117 页'
-summary: "用约束驻点方程化成线性方程或特征方程。"
-basics: [linear-algebra, derivatives]
+summary: '先把投影方差写成 wᵀΣw，给单位长度与正交条件各配一个乘子。'
+basics: [linear-algebra, derivatives, svd, probability]
 ---
 
 ## 题目
 
-随机向量均值为 $\mu$，协方差为 $\Sigma$。求单位方向 $a$ 使投影方差最大，再加入正交约束推导后续主成分。
+随机向量 $X\in\mathbb R^d$ 的均值为 $\mu$，协方差矩阵为 $\Sigma$。用拉格朗日乘数法推导总体 PCA。
+
+1. 找单位方向 $w_1$，使投影 $w_1^\top X$ 的方差最大。
+2. 在与 $w_1$ 正交的方向中找 $w_2$，再推广到 $k$ 个方向。
+3. 写出降维和重构公式，说明与样本 PCA 的关系。
 
 ## 解题过程
 
-主成分分析的目标是找到一个低维空间，即由所有主成分张成的线性空间，来近似原始数据的分布，在保留尽可能多信息的同时降低维度。
+### 1. 一条轴能保留多少变化？
 
-设数据 $\boldsymbol{X} \in \mathbb{R}^d$ 是服从均值向量 $\boldsymbol{\mu} \in \mathbb{R}^d$、协方差矩阵 $\boldsymbol{\Sigma} \in \mathbb{R}^{d\times d}$ 分布的随机向量。注意本节的 $\boldsymbol{X}$ 指随机向量、$\boldsymbol{\Sigma}$ 指协方差矩阵，与前文数据矩阵 $\boldsymbol{X}$、SVD 奇异值矩阵 $\boldsymbol{\Sigma}$ 只是沿用习惯的同名记号，含义不同。**总体主成分分析（population PCA）**要寻找一组正交单位向量 $\boldsymbol{w}_1, \boldsymbol{w}_2, \dots, \boldsymbol{w}_k \in \mathbb{R}^d$，使数据在方向 $\boldsymbol{w}_i$ 上的坐标 $\boldsymbol{w}_i^{\top}\boldsymbol{X}$ 的方差对 $i=1,\dots,k$ 依次最大化。这些方向依次称为第 $1, 2, \dots, k$ **主成分**。
-
-**为什么是"方差最大化"？** 方差衡量数据在该方向上的分散程度——方差大的方向携带更多区分数据的信息，投影后点散得开，重建误差也小。由概率论知识，随机向量 $\boldsymbol{X}$ 在方向 $\boldsymbol{w}_1$ 上投影的方差为
-
-$$
-\operatorname{Var}\big(\boldsymbol{w}_1^{\top}\boldsymbol{X}\big) = \boldsymbol{w}_1^{\top}\boldsymbol{\Sigma}\boldsymbol{w}_1.
-$$
-
-### 第一主成分
-
-第 1 主成分的优化问题：
+把数据点投到一条轴上，用一个数 $w^\top X$ 记录位置。投影方差越大，点在这条轴上分得越开。比较方向时固定 $w^\top w=1$，否则把 $w$ 放大两倍就能让方差变成四倍。
 
 $$
 \begin{aligned}
-\max_{\boldsymbol{w}_1} \; \boldsymbol{w}_1^{\top}\boldsymbol{\Sigma}\boldsymbol{w}_1 \\
-\text{s.t.}\quad \boldsymbol{w}_1^{\top}\boldsymbol{w}_1 = 1,
+\operatorname{Var}(w^\top X)
+&=E[(w^\top(X-\mu))^2]\\
+&=w^\top E[(X-\mu)(X-\mu)^\top]w\\
+&=w^\top\Sigma w.
 \end{aligned}
 $$
 
-归一化约束 $\|\boldsymbol{w}_1\|_2=1$ 必不可少——否则把 $\boldsymbol{w}_1$ 放大 $t$ 倍方差就变 $t^2$ 倍，问题无界。构造拉格朗日函数：
+### 2. 求第一条轴
 
-$$
-\mathcal{L}(\boldsymbol{w}_1, \lambda_1) = \boldsymbol{w}_1^{\top}\boldsymbol{\Sigma}\boldsymbol{w}_1 + \lambda_1\big(1 - \boldsymbol{w}_1^{\top}\boldsymbol{w}_1\big).
-$$
-
-对 $\boldsymbol{w}_1$ 求偏导，因 $\boldsymbol{\Sigma}$ 对称，有 $\nabla(\boldsymbol{w}^{\top}\boldsymbol{\Sigma}\boldsymbol{w}) = 2\boldsymbol{\Sigma}\boldsymbol{w}$：
-
-$$
-\frac{\partial \mathcal{L}}{\partial \boldsymbol{w}_1} = 2\boldsymbol{\Sigma}\boldsymbol{w}_1 - 2\lambda_1\boldsymbol{w}_1.
-$$
-
-令其为零：
-
-$$
-\boldsymbol{\Sigma}\boldsymbol{w}_1 = \lambda_1 \boldsymbol{w}_1.
-$$
-
-**$\boldsymbol{w}_1$ 必须是 $\boldsymbol{\Sigma}$ 的特征向量，$\lambda_1$ 是对应特征值。** 代入目标函数看该选哪个特征向量：
-
-$$
-\boldsymbol{w}_1^{\top}\boldsymbol{\Sigma}\boldsymbol{w}_1 = \lambda_1 \boldsymbol{w}_1^{\top}\boldsymbol{w}_1 = \lambda_1.
-$$
-
-方差恰等于特征值！要最大化方差，**$\boldsymbol{w}_1$ 应取 $\boldsymbol{\Sigma}$ 最大特征值对应的单位特征向量**。
-
-### 第二主成分
-
-第 2 主成分要求与 $\boldsymbol{w}_1$ 正交且自身归一：
+把单位长度约束乘上 $\lambda_1$ 加进目标。$\Sigma$ 对称，二次型求导得到 $2\Sigma w_1$。
 
 $$
 \begin{aligned}
-\max_{\boldsymbol{w}_2} \; \boldsymbol{w}_2^{\top}\boldsymbol{\Sigma}\boldsymbol{w}_2 \\
-\text{s.t.}\quad \boldsymbol{w}_2^{\top}\boldsymbol{w}_2 = 1,\;\; \boldsymbol{w}_1^{\top}\boldsymbol{w}_2 = 0.
+\mathcal L_1&=w_1^\top\Sigma w_1+\lambda_1(1-w_1^\top w_1),\\
+\nabla_{w_1}\mathcal L_1&=2\Sigma w_1-2\lambda_1w_1=0,\\
+\Sigma w_1&=\lambda_1w_1.
 \end{aligned}
 $$
 
-两个等式约束，配两个乘子 $\lambda_2, \nu$：
+这是特征向量方程。代回目标看该选哪个特征值。
 
 $$
-\mathcal{L}(\boldsymbol{w}_2, \lambda_2, \nu) = \boldsymbol{w}_2^{\top}\boldsymbol{\Sigma}\boldsymbol{w}_2 + \lambda_2\big(1 - \boldsymbol{w}_2^{\top}\boldsymbol{w}_2\big) + \nu\,\boldsymbol{w}_1^{\top}\boldsymbol{w}_2.
+w_1^\top\Sigma w_1
+=w_1^\top(\lambda_1 w_1)
+=\lambda_1\underbrace{w_1^\top w_1}_{1}
+=\lambda_1.
 $$
 
-对 $\boldsymbol{w}_2$ 求偏导并令为零：
+投影方差恰等于特征值，所以取**最大特征值对应的单位特征向量**。
+
+### 3. 求第二条轴，排除已经选过的方向
+
+要求 $w_2^\top w_2=1$ 且 $w_1^\top w_2=0$。把 $w_1$ 当已知量，第二个约束再配一个乘子 $\nu$。
 
 $$
 \begin{aligned}
-\frac{\partial \mathcal{L}}{\partial \boldsymbol{w}_2} = 2\boldsymbol{\Sigma}\boldsymbol{w}_2 - 2\lambda_2\boldsymbol{w}_2 + \nu\boldsymbol{w}_1 = \boldsymbol{0} \\
-\quad\Longrightarrow\quad \boldsymbol{\Sigma}\boldsymbol{w}_2 = \lambda_2\boldsymbol{w}_2 - \frac{\nu}{2}\boldsymbol{w}_1.
+\mathcal L_2&=w_2^\top\Sigma w_2+\lambda_2(1-w_2^\top w_2)\\
+&\quad+\nu w_1^\top w_2,\\
+\nabla_{w_2}\mathcal L_2&=2\Sigma w_2-2\lambda_2 w_2+\nu w_1=0,\\
+\Sigma w_2&=\lambda_2 w_2-\tfrac{\nu}{2}w_1.
 \end{aligned}
 $$
 
-两边左乘 $\boldsymbol{w}_1^{\top}$：
+左乘 $w_1^\top$，利用两个方向正交、$w_1$ 长度为 1，得到
 
 $$
-\boldsymbol{w}_1^{\top}\boldsymbol{\Sigma}\boldsymbol{w}_2 = \lambda_2\underbrace{\boldsymbol{w}_1^{\top}\boldsymbol{w}_2}_{=0} - \frac{\nu}{2}\underbrace{\boldsymbol{w}_1^{\top}\boldsymbol{w}_1}_{=1} = -\frac{\nu}{2}.
+w_1^\top\Sigma w_2=\lambda_2\cdot 0-\tfrac{\nu}{2}\cdot 1=-\tfrac{\nu}{2}.
 $$
 
-另一方面，利用 $\boldsymbol{\Sigma}$ 对称和 $\boldsymbol{\Sigma}\boldsymbol{w}_1 = \lambda_1\boldsymbol{w}_1$：
+再用 $\Sigma^\top=\Sigma$ 和第 2 步的结果计算同一个数。
 
 $$
-\boldsymbol{w}_1^{\top}\boldsymbol{\Sigma}\boldsymbol{w}_2 = \big(\boldsymbol{\Sigma}\boldsymbol{w}_1\big)^{\top}\boldsymbol{w}_2 = \lambda_1\boldsymbol{w}_1^{\top}\boldsymbol{w}_2 = 0.
+\begin{aligned}
+w_1^\top\Sigma w_2
+&=(\Sigma w_1)^\top w_2\\
+&=\lambda_1 w_1^\top w_2=0.
+\end{aligned}
 $$
 
-两式对照得 $\nu = 0$。于是
+所以 $\nu=0$，仍有 $\Sigma w_2=\lambda_2w_2$。在与 $w_1$ 正交的单位特征向量里取方差最大的一个，即按重数排序后的第二个方向。
+
+> 第 115 页的单位长度约束应写 $w_2^\top w_2=1$。课件多写了 $\Sigma$，会把待求的方差固定为 1。这里按该页后续求导式更正。
+
+### 4. 降维、重构与样本 PCA
+
+找第 $k$ 条轴时，对前面每个 $w_j$ 各加一个正交约束。分别左乘 $w_j^\top$，对应乘子都为零。因此按特征值从大到小选 $k$ 个正交单位特征向量，拼成 $W=[w_1,\ldots,w_k]$。重根对应的子空间内可任选正交单位基。
+
+先减均值再投影，重构时把均值加回去。
 
 $$
-\boldsymbol{\Sigma}\boldsymbol{w}_2 = \lambda_2\boldsymbol{w}_2,
+\begin{aligned}
+z&=W^\top(x-\mu),\\
+\hat x&=Wz+\mu=WW^\top(x-\mu)+\mu.
+\end{aligned}
 $$
 
-**$\boldsymbol{w}_2$ 也是 $\boldsymbol{\Sigma}$ 的特征向量**。要最大化方差且与 $\boldsymbol{w}_1$ 正交——对称矩阵不同特征值的特征向量天然正交——**$\boldsymbol{w}_2$ 应取 $\boldsymbol{\Sigma}$ 第二大特征值对应的单位特征向量**。
-
-### 第 $k$ 主成分与降维公式
-
-依次类推，用数学归纳法，正交约束迫使每个乘子 $\nu_j$ 为零：**$\boldsymbol{w}_k$ 是协方差矩阵 $\boldsymbol{\Sigma}$ 第 $k$ 大特征值对应的单位特征向量**。第 $i$ 主成分方向上的方差恰为特征值 $\lambda_i$，"保留信息比例"就是 $\sum_{i=1}^k\lambda_i \big/ \sum_{i=1}^d \lambda_i$。
-
-**实际降维时先做中心化**：把数据样本减去均值向量 $\boldsymbol{\mu}$。记 $\boldsymbol{W} = [\boldsymbol{w}_1\;\boldsymbol{w}_2\;\cdots\;\boldsymbol{w}_k] \in \mathbb{R}^{d\times k}$，则降维操作为
+样本 PCA 用样本均值和样本协方差代替 $\mu,\Sigma$。记中心化后按列排好的样本为 $D$，按 S1 第 133 页取 $D=U S V^\top$，则
 
 $$
-\boldsymbol{z} = \boldsymbol{W}^{\top}(\boldsymbol{x} - \boldsymbol{\mu}),
+\hat\Sigma=\frac{DD^\top}{n-1}
+=U\frac{SS^\top}{n-1}U^\top.
 $$
 
-其中 $\boldsymbol{z} \in \mathbb{R}^k$ 是降维后的表示。重构即升维还原的操作为
-
-$$
-\hat{\boldsymbol{x}} = \boldsymbol{W}\boldsymbol{z} + \boldsymbol{\mu} = \boldsymbol{W}\boldsymbol{W}^{\top}(\boldsymbol{x}-\boldsymbol{\mu}) + \boldsymbol{\mu},
-$$
-
-其中 $\boldsymbol{W}\boldsymbol{W}^{\top}$ 正是投影到主成分子空间的正交投影矩阵——**PCA 重构与最小二乘投影共享同一个数学骨架**。
-
-> **📝 思考题**
->
-> 这里推导的是"总体 PCA"，即已知真实分布 $\boldsymbol{\Sigma}$ 的情形。实际我们只有样本，用样本协方差 $\hat{\boldsymbol{\Sigma}} = \frac{1}{n}\boldsymbol{X}\boldsymbol{X}^{\top}$ 代替 $\boldsymbol{\Sigma}$，这里的 $\boldsymbol{X}$ 又回到数据矩阵的含义且已中心化，得到的"样本 PCA"与上一模块"最小重构误差"视角下的字典矩阵 $\boldsymbol{W}$ 完全一致，$\boldsymbol{W}$ 正是 $\boldsymbol{X}$ 的前 $k$ 个左奇异向量——因为 $\boldsymbol{X}\boldsymbol{X}^{\top}$ 的特征向量正是 $\boldsymbol{X}$ 的左奇异向量。**"方差最大化"与"重构误差最小化"是 PCA 的一体两面**，其桥梁正是正交投影与勾股定理。
-
----
+所以主方向就是 $D$ 的前 $k$ 个左奇异向量。总方差非零时，保留的方差比例是 $\sum_{i=1}^k\lambda_i/\sum_{i=1}^d\lambda_i$。
 
 ## 考场自查
 
-最小范数公式要求列满秩；PCA 取最大特征值方向，单位球面不是凸集。
+取 $\Sigma=\operatorname{diag}(4,1)$，沿水平方向方差为 4，沿竖直方向为 1。只保留第一条轴就保留了 $4/(4+1)=80\%$ 的方差。方向整体翻号不会改变方差。

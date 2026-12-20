@@ -1,4 +1,5 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Lesson } from './review';
 
 export const chapters = [
   { id: '1', label: '降维与分解', title: '数据降维与矩阵分解', focus: '正交化、特征值、SVD 与 PCA' },
@@ -22,4 +23,14 @@ export async function getBasics() {
 
 export async function getKnowledgeCards() {
   return (await getCollection('cards')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'zh-CN'));
+}
+
+export function reviewLessons(entries: CollectionEntry<'problems'>[]): Lesson[] {
+  return entries.map(({ id, data, body }) => {
+    const { title, chapter, difficulty, summary, source } = data;
+    const course = chapters.find(item => item.id === chapter);
+    const terms = [title, summary, source, course?.title, id, body?.split('## 解题过程')[0]]
+      .join(' ').replace(/\s+/g, ' ').toLowerCase();
+    return { id, title, chapter, difficulty, terms };
+  });
 }

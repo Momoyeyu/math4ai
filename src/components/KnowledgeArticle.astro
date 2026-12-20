@@ -3,8 +3,13 @@ import katex from 'katex';
 import { getKnowledgeCards } from '../lib/catalog';
 import { cardHref, linkKnowledgeTerms } from '../lib/knowledge-links';
 
+interface Props { hint?: string }
+const { hint } = Astro.props;
 const [source, cards] = await Promise.all([Astro.slots.render('default'), getKnowledgeCards()]);
 const { markup, matchedIds } = linkKnowledgeTerms(source, cards);
+const divider = '<h2 id="解题过程">解题过程</h2>';
+const [question, solution] = hint ? markup.split(divider) : [markup];
+if (hint && !solution) throw new Error('题解缺少“解题过程”标题 ' + Astro.url.pathname);
 const usedCards = cards.filter(card => matchedIds.has(card.id)).map(({ id, data }) => ({
   id,
   href: cardHref(id),
@@ -14,7 +19,18 @@ const usedCards = cards.filter(card => matchedIds.has(card.id)).map(({ id, data 
 }));
 ---
 <knowledge-article>
-  <div class="rich-text" set:html={markup} />
+  <div class="rich-text" set:html={question} />
+  {solution && <>
+    <details class="first-step">
+      <summary>第一步提示</summary>
+      <p>{hint}</p>
+    </details>
+    <details class="solution" open>
+      <summary id="解题过程"><h2>解题过程</h2><span class="disclosure"></span></summary>
+      <div class="rich-text solution-text" set:html={solution} />
+      <slot name="example" />
+    </details>
+  </>}
   {usedCards.length > 0 && <>
     <dialog class="knowledge-dialog" aria-labelledby="knowledge-title">
       <div class="knowledge-panel">
