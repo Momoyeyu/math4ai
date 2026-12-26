@@ -15,7 +15,7 @@
 - [按课件](https://momoyeyu.github.io/math4ai/?scope=all&view=chapter)按原始出处展示全库。可以叠加关键词、星级和未掌握筛选。点「下一题」或返回列表时会保留范围和筛选。
 - [期中后](https://momoyeyu.github.io/math4ai/?scope=post&view=chapter)保留迭代优化、Adam、Shampoo 等练习。
 
-题库按练习卷中的考点划分复习范围。当前「期中前」包括 S1、S2 和两道涉及 Hessian 判别、梯度 Lipschitz 常数的跨章练习，共 27 题。「期中后」有 39 题。划分用于筛选已有内容，不能由练习卷推出正式考试的精确章节或分值分布。
+题库暂按练习卷中的考点划分复习范围，模块三是否全部在考试范围内仍待确认。当前「期中前」包括 S1、S2 和两道涉及 Hessian 判别、梯度 Lipschitz 常数的跨章练习，共 27 题。「期中后」有 39 题。如果想补齐第三模块，可直接打开[模块三题目](https://momoyeyu.github.io/math4ai/?scope=all&view=chapter&q=模块三)。这里统计的是题库已收录的内容。
 
 先试着写第一行，卡住就点「第一步提示」或带虚线的词。看懂后收起解答，独立重做并完成随堂练习。换个数字还能算对，再在题目页或题单左侧标记为已掌握。
 

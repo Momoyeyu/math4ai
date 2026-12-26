@@ -61,6 +61,15 @@ export function periodOf({ id, chapter }: Pick<Lesson, 'id' | 'chapter'>): Perio
   return preChapters.has(chapter) || crossChapter.has(id) ? 'pre' : 'post';
 }
 
+export function moduleName(chapter: string) {
+  if (chapter === '1') return '模块一';
+  if (chapter === '2') return '模块二';
+  if (chapter.startsWith('3.')) return '模块三';
+  return '';
+}
+
+export const moduleThree: Filters = { scope: 'all', view: 'chapter', query: '模块三', level: 0, todo: false };
+
 export function scopeOf(raw: string | null): Scope | undefined {
   return raw === 'pre' || raw === 'post' || raw === 'all' ? raw : undefined;
 }

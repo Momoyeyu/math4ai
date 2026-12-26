@@ -65,7 +65,7 @@ const navigation = [
 </html>
 <script>
   import { readFilters, scopeOf } from '../lib/review';
-  import { changeScope, snapshot, subscribe } from '../lib/review-url';
+  import { changeScope, pinInitialScope, snapshot, subscribe } from '../lib/review-url';
 
   const root = document.documentElement;
   const theme = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
@@ -103,6 +103,7 @@ const navigation = [
     const scope = scopeOf(tab.dataset.chooseScope ?? null);
     if (scope) changeScope(scope);
   }));
+  pinInitialScope();
   syncScope();
   subscribe(syncScope);
 </script>

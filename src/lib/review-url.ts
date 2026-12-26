@@ -1,5 +1,5 @@
-import { filterSearch, readFilters, scopeOf, type Filters, type Scope } from './review';
-import { sitePath } from './site-paths';
+import { filterSearch, readFilters, scopeOf, type Filters, type Scope } from './review.ts';
+import { sitePath } from './site-paths.ts';
 
 const preference = 'math4ai:v1:scope';
 const changed = 'math4ai:review-location';
@@ -29,6 +29,17 @@ export function snapshot(): string {
   return '?' + params.toString();
 }
 
+// A bare URL must keep its original range when the user navigates back
+// after choosing a different range on another page. Keep legacy anchors, too.
+export function pinInitialScope() {
+  const initial = readFilters(snapshot()).scope;
+  const url = new URL(location.href);
+  if (url.searchParams.get('scope') !== initial) {
+    url.searchParams.set('scope', initial);
+    history.replaceState(history.state, '', url);
+  }
+}
+
 export function updateReviewLocation(filters: Filters, push = false) {
   const url = location.pathname + filterSearch(filters);
   if (push) history.pushState(null, '', url);
@@ -44,12 +55,6 @@ export function changeScope(scope: Scope) {
   const { page, period } = document.body.dataset;
   const filters = readFilters(snapshot(), page === 'problem' ? 'chapter' : 'path');
   if (scope === filters.scope) return;
-  // Freeze the old range in history before changing the saved preference.
-  if (!new URLSearchParams(location.search).has('scope')) {
-    const before = new URL(location.href);
-    before.searchParams.set('scope', filters.scope);
-    history.replaceState(history.state, '', before);
-  }
   try { localStorage.setItem(preference, scope); } catch { /* Storage may be disabled. */ }
   if (page === 'home') {
     updateReviewLocation({ ...filters, scope }, true);

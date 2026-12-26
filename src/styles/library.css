@@ -50,6 +50,9 @@ input::placeholder, textarea::placeholder { color: var(--soft); opacity: 1; }
 .checkbox { display: flex; align-items: center; gap: .46rem; white-space: nowrap; cursor: pointer; color: var(--body); padding: .38rem .2rem .38rem .35rem; }
 .checkbox input { margin: 0; width: 1rem; height: 1rem; accent-color: var(--solid); }
 .bank-note, .filter-scope { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; font-size: .89rem; color: var(--muted); }
+.scope-note { display: flex; align-items: center; gap: .25rem .55rem; flex-wrap: wrap; margin: -.22rem 0 .84rem; color: var(--muted); font-size: .845rem; }
+.scope-note a { display: inline-flex; align-items: center; text-decoration: none; font-weight: 570; padding-block: .12rem; }
+.scope-note a:hover { text-decoration: underline; }
 .bank-note { margin-top: 1.4rem; justify-content: center; }
 .filter-scope { margin: -.15rem 0 1rem; }
 .bank-note button, .filter-scope button { color: var(--accent); text-underline-offset: .24em; }
@@ -176,6 +179,8 @@ input::placeholder, textarea::placeholder { color: var(--soft); opacity: 1; }
 @media (max-width: 32rem) {
   .cover-art { width: 42%; right: -.45rem; top: .65rem; }
   .cover-info h1 { font-size: 1.3rem; }
+  .scope-note { font-size: .79rem; margin-block: -.3rem .68rem; gap: .14rem; }
+  .scope-note a svg { display: none; }
   .meter progress { width: 5.2rem; }
   .meter b { font-size: .89rem; }
   .level-select svg:first-child { display: none; }

@@ -4,7 +4,7 @@ import { toggleSolved, useSolved } from '../lib/study-store';
 import { useReviewLocation } from '../lib/review-location';
 import { scopedPath, updateReviewLocation } from '../lib/review-url';
 import {
-  difficultyLabels, filterSearch, matchesLevel, parseLevel, periodOf, reviewList, scopes, views,
+  difficultyLabels, filterSearch, matchesLevel, moduleThree, parseLevel, periodOf, reviewList, scopes, views,
   type Chapter, type Filters, type Lesson, type View,
 } from '../lib/review';
 import Difficulty from './Difficulty';
@@ -144,6 +144,12 @@ export default function ProblemIndex({ lessons, chapters }: Props) {
             onChange={event => change({ todo: event.target.checked })} />未掌握</label>
         </div>
       </div>
+      {!activeSearch && scope !== 'all' && (
+        <div className="scope-note">
+          <span>暂按期中卷考点划分，模块三范围待确认。</span>
+          <a href={sitePath() + filterSearch(moduleThree)}>补练模块三<Icon name="right" size={14} /></a>
+        </div>
+      )}
       {error && <p className="error" role="alert">{error}</p>}
       {activeSearch && <div className="filter-scope">
         <span role="status">{scopes[scope]} · 找到 {sequence.length} 题</span>
@@ -196,7 +202,7 @@ export default function ProblemIndex({ lessons, chapters }: Props) {
       )}
       {!activeSearch && <p className="bank-note">
         {onRoute ? <>
-          <span>{scope === 'pre' ? '按期中练习的六组考点选题。' : '每组由易到难练习。'}</span>
+          <span>路线精选 {pool.length} 题</span>
           <button onClick={() => change({ view: 'chapter' })} type="button">查看{scopes[scope]}{scope === 'all' ? '' : '全部'} {bank.length} 题</button>
         </> : <span>{scopes[scope]}共 {bank.length} 题</span>}
       </p>}

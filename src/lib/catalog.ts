@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { headingFor, periodOf, type Lesson } from './review';
+import { headingFor, moduleName, periodOf, type Lesson } from './review';
 
 export const chapters = [
   { id: '1', title: '数据降维与矩阵分解' },
@@ -30,7 +30,7 @@ export function reviewLessons(entries: CollectionEntry<'problems'>[]): Lesson[] 
     const { title, chapter, difficulty, summary, source } = data;
     const course = chapters.find(item => item.id === chapter);
     const heading = course && headingFor(course, periodOf({ id, chapter }));
-    const terms = [title, data.shortTitle, summary, source, heading, id, body?.split('## 解题过程')[0]]
+    const terms = [title, data.shortTitle, summary, source, heading, moduleName(chapter), id, body?.split('## 解题过程')[0]]
       .join(' ').replace(/\s+/g, ' ').toLowerCase();
     return { id, title: data.shortTitle ?? title, chapter, difficulty, terms };
   });
