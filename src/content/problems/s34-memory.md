@@ -5,6 +5,7 @@ order: 9
 difficulty: 2
 source: 'S3.4 · PDF 第 5 页（课件例解改编）'
 summary: '先算参数个数。再看要存一组数、两张小方阵，还是一张完整的大方阵。'
+shortTitle: 三种预条件方法的显存
 basics: [linear-algebra, gradient-descent]
 ---
 

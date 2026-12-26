@@ -5,6 +5,7 @@ order: 302
 difficulty: 4
 source: "S3.1–3.2 · PDF 第 8、14–19、42 页"
 summary: 把预条件矩阵乘入梯度，直接读取两个坐标的公比。
+shortTitle: 预条件的稳定步长
 basics: ["derivatives", "gradient-descent"]
 ---
 

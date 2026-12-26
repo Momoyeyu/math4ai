@@ -5,6 +5,7 @@ order: 315
 difficulty: 2
 source: "S3.3 · PDF 第 57 页"
 summary: '先检查每句话里的条件，用一次更新或一个反例判断。'
+shortTitle: 3.5　优化算法判断题
 basics: ["derivatives", "gradient-descent"]
 ---
 

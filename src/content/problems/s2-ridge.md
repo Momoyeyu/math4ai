@@ -5,6 +5,7 @@ order: 90
 difficulty: 4
 source: 'S2 · PDF 第 94–98 页'
 summary: '先写普通最小二乘的梯度，再加 λw。比较扰动时，看从标签 y 到参数 w 的矩阵。'
+shortTitle: 岭回归为什么能减小扰动
 basics: [least-squares, linear-algebra, derivatives]
 ---
 

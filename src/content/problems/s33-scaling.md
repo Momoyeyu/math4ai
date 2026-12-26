@@ -5,6 +5,7 @@ order: 323
 difficulty: 4
 source: "S3.3 · PDF 第 48–50、27、52 页"
 summary: 先检查矩统计量如何缩放，最后别忘了把位移乘回坐标变换。
+shortTitle: 缩放、换单位与正交变换
 basics: ["derivatives", "gradient-descent"]
 ---
 

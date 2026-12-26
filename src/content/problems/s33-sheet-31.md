@@ -5,6 +5,7 @@ order: 311
 difficulty: 2
 source: "S3.3 · PDF 第 53 页"
 summary: '先配成完全平方，找到目标点。跟踪离目标还差多少，每次只需乘一个数。'
+shortTitle: 3.1　三种学习率的比较
 basics: ["derivatives", "gradient-descent"]
 ---
 

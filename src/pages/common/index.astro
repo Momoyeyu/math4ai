@@ -1,14 +1,23 @@
 ---
 import { sitePath } from '../../lib/site-paths';
+import { basicsPeriod } from '../../lib/reference';
 import Base from '../../layouts/Base.astro';
 import { getBasics } from '../../lib/catalog';
+import Icon from '../../components/Icons';
 const entries = await getBasics();
 ---
 <Base title="基础速查" current="common">
   <div class="shell common">
     <h1>基础速查</h1>
-    <ul class="problem-list basic-list">
-      {entries.map(({ id, data }) => <li><a href={sitePath(`/common/${id}/`)}>{data.title}</a></li>)}
+    <ul class="basic-list">
+      {entries.map(({ id, data }) => (
+        <li data-for={basicsPeriod(id)}>
+          <a data-carry href={sitePath(`/common/${id}/`)}>
+            <div><h2>{data.title}</h2><p>{data.summary}</p></div>
+            <Icon name="right" size={19} />
+          </a>
+        </li>
+      ))}
     </ul>
   </div>
 </Base>

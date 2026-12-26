@@ -5,6 +5,7 @@ order: 10
 difficulty: 3
 source: 'S3.4 · PDF 第 3 页（课件例解改编）'
 summary: '先试两个对角方向，看乘上矩阵后各自变成几倍。'
+shortTitle: 旋转窄谷与对角缩放
 basics: [linear-algebra, gradient-descent]
 ---
 

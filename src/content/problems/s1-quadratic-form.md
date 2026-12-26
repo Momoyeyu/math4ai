@@ -5,6 +5,7 @@ order: 30
 difficulty: 1
 source: S1 · PDF 第 76–81 页
 summary: '先填平方项，再把交叉项的系数平分到两个对称位置。'
+shortTitle: 二次型与正定性判断
 basics: [linear-algebra]
 ---
 

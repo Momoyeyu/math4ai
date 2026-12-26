@@ -5,6 +5,7 @@ order: 10
 difficulty: 2
 source: S1 · PDF 第 27–29 页
 summary: '保留第一根向量。第二根减去一个投影，第三根减去两个，最后统一除以长度。'
+shortTitle: 施密特正交化与标准正交基
 basics: [linear-algebra]
 ---
 

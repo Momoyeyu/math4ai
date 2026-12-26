@@ -5,6 +5,7 @@ order: 130
 difficulty: 5
 source: 'S2 · PDF 第 119–129 页（合并推导与思考题）'
 summary: '先取负对数，把高斯密度变成平方误差。有先验时，再加一项偏离先验均值的代价。'
+shortTitle: 高斯观测的三种估计方法
 basics: [probability, least-squares, derivatives]
 ---
 

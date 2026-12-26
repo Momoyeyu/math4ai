@@ -5,6 +5,7 @@ order: 80
 difficulty: 3
 source: 'S2 · PDF 第 89–92 页'
 summary: '样本按列放。先算 X 乘自身转置和 X 乘标签，把拟合化成二元方程。'
+shortTitle: 标签扰动与最小二乘拟合
 basics: [least-squares, linear-algebra]
 ---
 

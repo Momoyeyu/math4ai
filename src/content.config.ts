@@ -7,6 +7,7 @@ const problems = defineCollection({
   loader: glob({ base: './src/content/problems', pattern: '*.md' }),
   schema: z.object({
     title: z.string().min(1),
+    shortTitle: z.string().trim().min(1).optional(),
     chapter: chapters,
     difficulty: z.number().int().min(1).max(5),
     order: z.number().int().positive(),

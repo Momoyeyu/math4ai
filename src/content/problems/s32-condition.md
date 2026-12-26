@@ -5,6 +5,7 @@ order: 307
 difficulty: 3
 source: "S3.1–3.2 · PDF 第 24–29、42 页"
 summary: 先写两方向的公比，再取绝对值较大的那个作为最坏收缩因子。
+shortTitle: 条件数与最优固定学习率
 basics: ["derivatives", "gradient-descent"]
 ---
 

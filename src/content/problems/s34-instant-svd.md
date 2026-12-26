@@ -5,6 +5,7 @@ order: 8
 difficulty: 4
 source: 'S3.4 · PDF 第 16 页（课件例解改编）'
 summary: '两个 Gram 矩阵的非零特征值都是原奇异值的平方。先用这一点算左右逆根。'
+shortTitle: 瞬时 Shampoo 与奇异值
 basics: [linear-algebra, gradient-descent]
 ---
 

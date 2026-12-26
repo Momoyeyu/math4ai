@@ -5,6 +5,7 @@ order: 11
 difficulty: 4
 source: 'S3.4 · PDF 第 20–22 页（课件例解改编）'
 summary: '分开看每步的统计量、隔几步更新的逆根和实际位移长度。'
+shortTitle: 隔步更新逆根的效果
 basics: [linear-algebra, gradient-descent]
 ---
 

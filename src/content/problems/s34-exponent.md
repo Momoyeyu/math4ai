@@ -5,6 +5,7 @@ order: 6
 difficulty: 4
 source: 'S3.4 · PDF 第 11–12、30 页（课件例解改编）'
 summary: '把左右统计量都写成同一个数 s，再把两个负四分之一次幂相乘。'
+shortTitle: 从标量到张量的指数
 basics: [linear-algebra, gradient-descent]
 ---
 

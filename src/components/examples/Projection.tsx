@@ -43,7 +43,7 @@ export default function ProjectionExample() {
           );
         })}
       </svg>
-      <p>橙圈是原来的两个点，绿点是投影后重构的位置。</p>
+      <p>橙圈是原来的两个点，蓝点是投影后重构的位置。</p>
       <p aria-live="polite">一维坐标为 {coords}，保留方差 <strong>{retained}%</strong>。{explanation}</p>
     </figure>
   );

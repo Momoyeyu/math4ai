@@ -5,6 +5,7 @@ order: 20
 difficulty: 3
 source: S1 · PDF 第 69–73 页
 summary: '把每条等式右边的系数抄成一列，缺哪一项就填 0。'
+shortTitle: 换基求特征值与对角化矩阵
 basics: [linear-algebra]
 ---
 

@@ -5,6 +5,7 @@ order: 40
 difficulty: 2
 source: 'S2 · PDF 第 38–39 页'
 summary: '令两个偏导同时为零，根要两两配对。再用 Hessian 判断每个驻点的类型。'
+shortTitle: 极大点、极小点与鞍点
 basics: [derivatives, taylor]
 ---
 

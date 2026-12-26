@@ -5,6 +5,7 @@ order: 313
 difficulty: 4
 source: "S3.3 · PDF 第 55 页"
 summary: 先写乘数 1−4ηx²：固定步长时挑远初值，固定初值时缩小步长。
+shortTitle: 3.3　四次函数与初值
 basics: ["derivatives", "gradient-descent"]
 ---
 

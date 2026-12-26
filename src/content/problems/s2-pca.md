@@ -5,6 +5,7 @@ order: 120
 difficulty: 4
 source: 'S2 · PDF 第 113–117 页'
 summary: '先把投影方差写成 wᵀΣw，给单位长度与正交条件各配一个乘子。'
+shortTitle: 用拉格朗日乘数法推导 PCA
 basics: [linear-algebra, derivatives, svd, probability]
 ---
 

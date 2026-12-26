@@ -5,6 +5,7 @@ order: 319
 difficulty: 3
 source: 'S3.3 · PDF 第 13–17、27、51 页'
 summary: '每一步填一列。先更新带符号的梯度和梯度平方，再分别除以各自的权重和。'
+shortTitle: 手算 Adam 前三步
 basics: ["derivatives", "gradient-descent"]
 ---
 

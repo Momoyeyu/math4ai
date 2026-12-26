@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { referencePeriod } from '../../lib/reference';
 import { getKnowledgeCards } from '../../lib/catalog';
 import { cardHref } from '../../lib/knowledge-links';
 
@@ -15,7 +16,7 @@ const categories = [
   <div class="shell common" data-dictionary>
     <header class="page-toolbar dictionary-toolbar">
       <h1>词典</h1>
-      <input type="search" aria-label="搜索词条" placeholder="搜索词条" data-dictionary-search />
+      <input type="search" aria-label="搜索词条" placeholder="搜索概念、公式或别名" data-dictionary-search />
     </header>
     <p class="empty" data-dictionary-empty role="status" hidden>没有匹配的词条</p>
     {categories.map(([category, label]) => (
@@ -23,8 +24,8 @@ const categories = [
         <h2>{label}</h2>
         <ul class="problem-list">
           {cards.filter(({ data }) => data.category === category).map(({ id, data }) => (
-            <li data-dictionary-term={[data.title, ...data.aliases].join(' ').toLowerCase()}>
-              <a href={cardHref(id)}>{data.title}</a>
+            <li data-for={referencePeriod(id, data.source)} data-dictionary-term={[data.title, ...data.aliases].join(' ').toLowerCase()}>
+              <a data-carry href={cardHref(id)}>{data.title}</a>
             </li>
           ))}
         </ul>
@@ -42,13 +43,15 @@ const categories = [
       .map(element => ({ element, items: [...element.querySelectorAll<HTMLElement>('[data-dictionary-term]')] }));
 
     function filter(raw: string) {
+      const scope = document.documentElement.dataset.scope;
       const words = raw.toLowerCase().trim().split(/\s+/).filter(Boolean);
       let hasMatch = false;
       for (const { element, items } of groups) {
         let hasVisibleItem = false;
         for (const item of items) {
           const terms = item.dataset.dictionaryTerm ?? '';
-          item.hidden = !words.every(word => terms.includes(word));
+          const included = !item.dataset.for || scope === 'all' || item.dataset.for === scope;
+          item.hidden = !included || !words.every(word => terms.includes(word));
           hasVisibleItem ||= !item.hidden;
         }
         element.hidden = !hasVisibleItem;
@@ -58,14 +61,7 @@ const categories = [
     }
 
     search.addEventListener('input', () => filter(search.value));
+    document.addEventListener('math4ai:scope', () => filter(search.value));
     filter(search.value);
   }
 </script>
-
-<style>
-  .dictionary-toolbar { margin-bottom: .85rem; }
-  .dictionary-toolbar h1 { margin: 0; }
-  .dictionary-toolbar input { width: min(100%, 18rem); }
-  .dictionary-section + .dictionary-section { margin-top: 1.15rem; }
-  .dictionary-section h2 { margin-bottom: .4rem; font-size: 1rem; }
-</style>

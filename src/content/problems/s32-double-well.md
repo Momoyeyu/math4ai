@@ -5,6 +5,7 @@ order: 309
 difficulty: 4
 source: "S3.1–3.2 · PDF 第 33、36–38、42 页"
 summary: 先求一阶、二阶导数，分别代入 Newton 方程和 Armijo 两边。
+shortTitle: 双阱函数的修正与回溯
 basics: ["derivatives", "gradient-descent"]
 ---
 

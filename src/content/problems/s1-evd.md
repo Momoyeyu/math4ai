@@ -5,6 +5,7 @@ order: 40
 difficulty: 3
 source: S1 · PDF 第 88–90 页
 summary: '沿第三行展开行列式。每找到一个根，就代回齐次方程求一列。'
+shortTitle: 三阶矩阵的特征值分解
 basics: [linear-algebra]
 ---
 

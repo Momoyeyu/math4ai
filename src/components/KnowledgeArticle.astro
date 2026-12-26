@@ -19,7 +19,7 @@ const usedCards = cards.filter(card => matchedIds.has(card.id)).map(({ id, data 
 }));
 ---
 <knowledge-article>
-  <div class="rich-text" set:html={question} />
+  <div class:list={["rich-text", { "problem-prompt": !!solution }]} set:html={question} />
   {solution && <>
     <details class="first-step">
       <summary>第一步提示</summary>
@@ -74,7 +74,9 @@ const usedCards = cards.filter(card => matchedIds.has(card.id)).map(({ id, data 
         event.preventDefault();
         trigger = link;
         title.textContent = template.dataset.cardTitle ?? link.textContent;
-        detail.href = template.dataset.cardHref ?? link.href;
+        const target = new URL(template.dataset.cardHref ?? link.href, location.href);
+        target.searchParams.set('scope', document.documentElement.dataset.scope ?? 'pre');
+        detail.href = target.href;
         body.replaceChildren(template.content.cloneNode(true));
         body.scrollTop = 0;
         dialog.showModal();
@@ -109,7 +111,7 @@ const usedCards = cards.filter(card => matchedIds.has(card.id)).map(({ id, data 
     max-height: min(80dvh, 34rem);
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: .55rem;
+    border-radius: 1rem;
     color: var(--ink);
     background: var(--sheet);
     box-shadow: 0 .8rem 2.25rem #19252c24;

@@ -5,6 +5,7 @@ order: 70
 difficulty: 1
 source: 'S1 · PDF 第 128–130 页（实验改编）'
 summary: '先数原图有多少个数，再把左右两个小矩阵的元素数相加。'
+shortTitle: 图像压缩的存储量
 basics: [svd]
 ---
 

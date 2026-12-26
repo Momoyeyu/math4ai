@@ -5,6 +5,7 @@ order: 30
 difficulty: 3
 source: 'S2 · PDF 第 32–34 页'
 summary: "找出所有驻点，再用负曲率方向构造下降。"
+shortTitle: 双权重网络的鞍点
 basics: [derivatives, taylor, linear-algebra]
 ---
 

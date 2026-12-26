@@ -5,7 +5,8 @@ order: 312
 difficulty: 4
 source: "S3.3 · PDF 第 54 页"
 summary: 先逐分量求两次导数，再按平行和垂直于 x 的方向控制 Hessian。
-basics: ["derivatives", "gradient-descent"]
+shortTitle: 3.2　高斯函数的光滑性
+basics: ["derivatives", "linear-algebra"]
 ---
 
 ## 题目

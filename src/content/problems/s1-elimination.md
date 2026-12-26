@@ -5,6 +5,7 @@ order: 14
 difficulty: 2
 source: 'S1 · PDF 第 45 页（按课件给出的增广矩阵续解）'
 summary: '先用第一行把第二、三行最左边的 6 和 −2 消成 0。等号右侧也要参与运算。'
+shortTitle: 高斯消元解三元方程组
 basics: [linear-algebra]
 ---
 

@@ -5,6 +5,7 @@ order: 80
 difficulty: 2
 source: 'S1 · PDF 第 132–133 页（按课件流程补充算例）'
 summary: '先把每一列减去同一个均值向量，再看中心化后的点沿哪条轴分布。'
+shortTitle: PCA 降维与还原
 basics: [linear-algebra, svd]
 ---
 

@@ -5,6 +5,7 @@ order: 325
 difficulty: 3
 source: "S3.3 · PDF 第 14、42–43 页"
 summary: '先把第一步写出来，再把连续 t 步的权重相加，看少了多少。'
+shortTitle: Adam 的偏差修正
 basics: ["derivatives", "gradient-descent"]
 ---
 

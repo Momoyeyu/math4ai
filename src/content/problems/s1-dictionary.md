@@ -5,6 +5,7 @@ order: 65
 difficulty: 3
 source: 'S1 · PDF 第 121–127 页（投影验证与误差计算）'
 summary: '把 W 换成 U 的前 k 列。利用各列相互正交，看 WᵀU 中哪些位置是 1，哪些位置是 0。'
+shortTitle: 投影与截断 SVD 为何等价
 basics: [linear-algebra, svd]
 ---
 

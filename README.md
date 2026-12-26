@@ -6,11 +6,18 @@
 
 ## 怎么复习
 
-- [基础路线](https://momoyeyu.github.io/math4ai/)把互相接得上的题排在一起。前 14 题从偏导、矩阵乘法练到梯度下降，后 4 题练特征值分解、SVD、最小二乘和 Adam。下次打开首页可以继续做未掌握的题。
-- [从易到难](https://momoyeyu.github.io/math4ai/?view=stars)收录全部 66 题。1 星直接代入，2 星基础手算，3 星多步计算，4 星综合推导，5 星长证明或复杂计算。星级根据所需基础和运算量估计，不代表考试概率。
-- [按课件](https://momoyeyu.github.io/math4ai/?view=chapter)按模块排列全部题目。可以搜索题名、考点或页码，叠加星级与未掌握筛选。点「下一题」或「返回列表」时会保留筛选。
+赶时间可以[只练期中前的一、二星题](https://momoyeyu.github.io/math4ai/?scope=pre&view=stars&level=basic)，共 14 题。
 
-先试着写第一行，卡住就点「第一步提示」或带虚线的词。看懂后收起解答，独立重做并完成随堂练习。换个数字还能算对，再标记为已掌握。
+初次打开默认看「期中前」。在顶部切换「期中前」「期中后」「全部」，题库、基础速查和词典会同步更新，共用的数学基础在两个范围内都可以查。切换范围不清空进度。手动选择的范围和深浅色保存在当前浏览器，链接中指定的范围优先。
+
+- [期中前复习路线](https://momoyeyu.github.io/math4ai/?scope=pre&view=path)按期中练习的六组考点选出 22 道题。点每组题号打开对应的[解题要点](https://momoyeyu.github.io/math4ai/common/midterm/?scope=pre)。题号对应练习卷考点，列表里的练习沿用各自课件的题设。
+- [从易到难](https://momoyeyu.github.io/math4ai/?scope=pre&view=stars)列出当前范围的所有题。1 星直接代入，2 星基础手算，3 星多步计算，4 星综合推导，5 星长证明或复杂计算。星级只估计做题难度。
+- [按课件](https://momoyeyu.github.io/math4ai/?scope=all&view=chapter)按原始出处展示全库。可以叠加关键词、星级和未掌握筛选。点「下一题」或返回列表时会保留范围和筛选。
+- [期中后](https://momoyeyu.github.io/math4ai/?scope=post&view=chapter)保留迭代优化、Adam、Shampoo 等练习。
+
+题库按练习卷中的考点划分复习范围。当前「期中前」包括 S1、S2 和两道涉及 Hessian 判别、梯度 Lipschitz 常数的跨章练习，共 27 题。「期中后」有 39 题。划分用于筛选已有内容，不能由练习卷推出正式考试的精确章节或分值分布。
+
+先试着写第一行，卡住就点「第一步提示」或带虚线的词。看懂后收起解答，独立重做并完成随堂练习。换个数字还能算对，再在题目页或题单左侧标记为已掌握。
 
 ## 本地运行与部署
 
@@ -32,12 +39,12 @@
 
 ## 维护内容
 
-- `src/content/problems/` 每题一篇 Markdown。同一题干的子问或重复讲解放在同一篇。
+- `src/content/problems/` 每题一篇 Markdown。同一题干的子问或重复讲解放在同一篇。可选字段 `shortTitle` 供题单使用，详情页仍显示完整标题，长短标题均可检索。
 - `src/content/common/` 基础速查，由题目的 `basics` 字段连接。
 - `src/content/cards/` 维护知识卡片，一张一份 Markdown。填写 `title`、`category`、`source` 和简短的 `summary`。可选 `aliases` 指定别名，可选 `formula` 放一条不带美元分隔符的 TeX 公式。Markdown 正文写详情页的原理、完整公式和例子。
 - `src/content.config.ts` 校验元数据。新增题需填写题名、章节、章内顺序、来源、整数星级 `difficulty`（1–5）、第一步提示 `summary` 和基础索引 `basics`。
 - 题目采用「题目」「解题过程」「考场自查」三段。补充算例要注明。行内公式用单个美元符号，块公式用独占行的双美元符号，多行公式用 KaTeX 的 aligned 环境。
-- `src/lib/review.ts` 定义基础路线、星级说明、排序及筛选。新增例题会自动进入全题库，需要时再加入基础路线。
+- `src/lib/review.ts` 维护复习路线、星级、范围和筛选。新增题自动进入按课件和从易到难视图。调整期中分界时修改 periodOf 及对应路线，同时复查 src/lib/reference.ts 内的词卡、速查归属。
 - `src/lib/practice.ts` 按题目文件名维护随堂练习，每题包含一道变式、三个选项、从 0 开始的正确选项索引和解析。
 - `src/components/examples/` 维护驻点截线、投影、内积与迭代图解。静态页面生成正文与公式，图解和随堂练习进入视野后再启用交互。
 

@@ -5,6 +5,7 @@ order: 304
 difficulty: 4
 source: "S3.1–3.2 · PDF 第 11–12、19、42 页"
 summary: 先展开一维更新的平方；比较批量时用总样本数除以批量得到步数。
+shortTitle: 小批量噪声与样本预算
 basics: ["derivatives", "gradient-descent"]
 ---
 

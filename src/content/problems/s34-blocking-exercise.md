@@ -5,6 +5,7 @@ order: 5
 difficulty: 1
 source: 'S3.4 · PDF 第 18、26、31 页'
 summary: '沿行和列分别除以 256。两数相乘得到块数，每块另存两张统计矩阵。'
+shortTitle: 分块数量与 FP32 存储
 basics: [linear-algebra, gradient-descent]
 ---
 

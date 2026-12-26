@@ -5,6 +5,7 @@ order: 7
 difficulty: 5
 source: 'S3.4 · PDF 第 15、28 页（课件例解改编）'
 summary: '先把矩阵按第一列、第二列的顺序抄成向量，再对应乘法系数。'
+shortTitle: Kronecker 积与下降方向
 basics: [linear-algebra, gradient-descent]
 ---
 

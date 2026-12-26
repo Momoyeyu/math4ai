@@ -5,6 +5,7 @@ order: 45
 difficulty: 2
 source: 'S1 · PDF 第 92、97–99 页（应用举例）'
 summary: '把三个因子倒序，分别求逆。正交矩阵的逆等于转置，对角矩阵把每个非零对角元取倒数。'
+shortTitle: 用 SVD 写出逆矩阵
 basics: [linear-algebra, svd]
 ---
 

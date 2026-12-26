@@ -5,6 +5,7 @@ order: 4
 difficulty: 3
 source: 'S3.4 · PDF 第 26、31 页'
 summary: '先写出缩放后的 Gram 矩阵为原来的 c² 倍，再合并左右逆根的指数。'
+shortTitle: 损失缩放与阻尼
 basics: [linear-algebra, gradient-descent]
 ---
 

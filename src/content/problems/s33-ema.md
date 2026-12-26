@@ -5,6 +5,7 @@ order: 318
 difficulty: 3
 source: "S3.3 · PDF 第 12、39 页"
 summary: '把旧权重写成公比为 ρ 的等比数列。新值固定后，改写成与新值的差。'
+shortTitle: 移动平均的半衰期
 basics: ["derivatives", "gradient-descent"]
 ---
 

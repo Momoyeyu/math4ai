@@ -5,6 +5,7 @@ order: 308
 difficulty: 2
 source: "S3.1–3.2 · PDF 第 30–31 页"
 summary: '先把起点代入梯度。再用 Hessian 乘位移等于负梯度，逐行解方程。'
+shortTitle: Newton 法为何能一步到达
 basics: ["derivatives", "gradient-descent"]
 ---
 

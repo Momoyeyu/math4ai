@@ -5,6 +5,7 @@ order: 60
 difficulty: 4
 source: S1 · PDF 第 110–116 页
 summary: '先找行内积矩阵里互不牵连的坐标，只剩第 1、5 行需要联立。'
+shortTitle: 缺秩矩阵的三种 SVD
 basics: [linear-algebra, svd]
 ---
 

@@ -5,6 +5,7 @@ order: 326
 difficulty: 2
 source: "S3.3 · PDF 第 44 页"
 summary: '先判断动量的正负。分母为正，只看分子的符号就能确定往哪走。'
+shortTitle: 旧动量会让损失上升吗
 basics: ["derivatives", "gradient-descent"]
 ---
 

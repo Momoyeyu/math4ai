@@ -5,6 +5,7 @@ order: 12
 difficulty: 4
 source: 'S3.4 · PDF 第 6–8 页（课件例解改编）'
 summary: '先对一个权重求导，把梯度第 i 行第 j 列写成反传量乘输入。'
+shortTitle: 从单层外积到 K-FAC
 basics: [linear-algebra, gradient-descent]
 ---
 

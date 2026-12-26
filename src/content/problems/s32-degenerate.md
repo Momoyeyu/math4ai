@@ -5,7 +5,8 @@ order: 310
 difficulty: 2
 source: "S3.1–3.2 · PDF 第 35 页"
 summary: 先验证梯度为零，再沿坐标轴检查函数值能否同时变大和变小。
-basics: ["derivatives", "gradient-descent"]
+shortTitle: 零特征值与极值判别
+basics: ["derivatives", "linear-algebra"]
 ---
 
 ## 题目

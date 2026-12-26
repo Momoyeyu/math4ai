@@ -5,6 +5,7 @@ order: 314
 difficulty: 5
 source: "S3.3 · PDF 第 56 页"
 summary: '先完成平方求下界的最小值，再把梯度界代进下降引理。'
+shortTitle: 3.4　强凸性与线性收敛
 basics: ["derivatives", "gradient-descent"]
 ---
 

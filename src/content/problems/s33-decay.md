@@ -5,6 +5,7 @@ order: 320
 difficulty: 2
 source: "S3.3 · PDF 第 19–21 页"
 summary: '先把数据梯度设成零，只考察两种写法各把第二个参数乘了多少。'
+shortTitle: L2 正则与 AdamW
 basics: ["derivatives", "gradient-descent"]
 ---
 

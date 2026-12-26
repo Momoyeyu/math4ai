@@ -14,7 +14,7 @@ import Projection from '../../components/examples/Projection';
 import Practice from '../../components/Practice';
 import { practice } from '../../lib/practice';
 import { chapters, getBasics, getProblems, reviewLessons } from '../../lib/catalog';
-import type { Lesson } from '../../lib/review';
+import { headingFor, periodOf, route, type Lesson } from '../../lib/review';
 
 export const getStaticPaths = (async () => {
   const [problems, basics] = await Promise.all([getProblems(), getBasics()]);
@@ -43,14 +43,18 @@ interface Props {
 const { entry, lessons, links } = Astro.props;
 const { Content, headings } = await render(entry);
 const { title, chapter, summary, source, difficulty } = entry.data;
-const chapterTitle = chapters.find(item => item.id === chapter)?.title;
+const section = chapters.find(item => item.id === chapter)!;
 const item = practice[entry.id];
+const period = periodOf({ id: entry.id, chapter });
+const chapterTitle = headingFor(section, period);
+const topic = route.find(unit => unit.ids.includes(entry.id))?.topic;
+const home = sitePath('/?scope=' + period + '&view=chapter#lesson-' + entry.id);
 ---
-<Base title={title} current="problems" description={summary}>
+<Base title={title} current="problems" description={summary} page="problem" period={period}>
   <div class="shell reading">
     <div class="breadcrumbs">
-      <a href={sitePath('/?view=chapter#chapter-' + chapter)}><span aria-hidden="true">←</span> {chapterTitle}</a>
-      <a class="back-to-review" data-review-home hidden>返回列表</a>
+      <a href={home} data-review-home><span aria-hidden="true">←</span> <span data-back-label>返回题库</span></a>
+      <a data-carry href={sitePath('/?view=chapter#chapter-' + chapter)}>{chapterTitle}</a>
     </div>
     <div class="reading-grid">
       <header class="article-header">
@@ -59,13 +63,15 @@ const item = practice[entry.id];
       </header>
       <aside class="contents">
         <nav aria-label="本题目录">
+          <h2>本题目录</h2>
           {headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => <a href={'#' + slug}>{text}</a>)}
           {item && <a href="#practice">随堂练习</a>}
           <a href="#ask">提问与进度</a>
         </nav>
-        {links.length ? <nav class="prereqs" aria-label="基础速查">
+        {links.length || topic ? <nav class="prereqs" aria-label="基础速查">
           <h2>基础速查</h2>
-          {links.map(({ id, title }) => <a href={sitePath('/common/' + id + '/')}>{title}</a>)}
+          {topic && <a class="paper-topic" data-carry href={sitePath('/common/midterm/#q' + topic)}>期中练习第 {topic} 题要点</a>}
+          {links.map(({ id, title }) => <a data-carry href={sitePath('/common/' + id + '/')}>{title}</a>)}
         </nav> : null}
       </aside>
       <article class="article">
@@ -80,20 +86,24 @@ const item = practice[entry.id];
         </KnowledgeArticle>
         {item && <Practice client:visible item={item} />}
         <StudyTools client:visible id={entry.id} title={title} source={source} reference={Astro.url.pathname} />
-        <StudyPager client:load id={entry.id} chapters={chapters} lessons={lessons} />
+        <StudyPager client:load period={period} id={entry.id} chapters={chapters} lessons={lessons} />
       </article>
     </div>
   </div>
 </Base>
 <script>
   import { sitePath } from '../../lib/site-paths';
-  import { filterSearch, readFilters, views } from '../../lib/review';
+  import { filterSearch, readFilters, returnLabels } from '../../lib/review';
+  import { snapshot, subscribe } from '../../lib/review-url';
   const home = document.querySelector<HTMLAnchorElement>('[data-review-home]');
-  if (home && location.search) {
-    const filters = readFilters(location.search, 'chapter');
+  const label = home?.querySelector('[data-back-label]');
+  const updateHome = () => {
+    if (!home || !label) return;
+    const filters = readFilters(snapshot(), 'chapter');
     const slug = location.pathname.split('/').filter(Boolean).pop();
     home.href = sitePath() + filterSearch(filters) + (filters.todo ? '' : '#lesson-' + slug);
-    home.textContent = '返回' + views[filters.view];
-    home.hidden = false;
-  }
+    label.textContent = returnLabels[filters.view];
+  };
+  updateHome();
+  subscribe(updateHome);
 </script>

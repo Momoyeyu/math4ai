@@ -5,6 +5,7 @@ order: 327
 difficulty: 1
 source: "S3.3 · PDF 第 46 页"
 summary: '先算第一次的平均，再分别写出下一次的平均和截至当时的最大值。'
+shortTitle: AMSGrad 与历史最大值
 basics: ["derivatives", "gradient-descent"]
 ---
 

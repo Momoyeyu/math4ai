@@ -5,6 +5,7 @@ order: 12
 difficulty: 2
 source: 'S1 · PDF 第 43–44 页（举例与自行证明）'
 summary: '用两角和公式把旋转后的坐标拆开。要证明正交，只需算转置乘原矩阵。'
+shortTitle: 旋转如何保持长度和夹角
 basics: [linear-algebra]
 ---
 

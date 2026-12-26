@@ -5,6 +5,7 @@ order: 316
 difficulty: 2
 source: 'S3.3 · PDF 第 4–6、10、27、52 页'
 summary: '先累计每个坐标的梯度平方。把系数和当前梯度相乘，才是实际位移的大小。'
+shortTitle: AdaGrad 的系数与位移
 basics: ["derivatives", "gradient-descent"]
 ---
 

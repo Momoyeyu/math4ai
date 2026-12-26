@@ -1,6 +1,6 @@
 ---
 title: "梯度下降"
-aliases: ["GD", "学习率", "负梯度"]
+aliases: ["GD", "学习率"]
 category: "optimization"
 summary: "沿当前负梯度移动，再重新计算方向。学习率控制位移，过大可能振荡或发散。"
 source: "S3.1–3.2 · PDF 第 5–9 页"

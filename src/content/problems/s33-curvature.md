@@ -5,6 +5,7 @@ order: 328
 difficulty: 1
 source: "S3.3 · PDF 第 22、27、51 页"
 summary: '先把函数求导两遍，分别写出一阶导的平方与二阶导。'
+shortTitle: 梯度平方与曲率的区别
 basics: ["derivatives", "gradient-descent"]
 ---
 

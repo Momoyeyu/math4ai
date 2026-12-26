@@ -1,33 +1,108 @@
 ---
 import { sitePath } from '../lib/site-paths';
+import { scopes, type Period } from '../lib/review';
 import 'katex/dist/katex.min.css';
 import '../styles/site.css';
 
-interface Props { title: string; description?: string; current?: 'problems' | 'common' | 'cards'; dictionaryInPage?: boolean; }
-const { title, description = '按北邮《人工智能数学方法》课件复习例题。', current, dictionaryInPage = false } = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+  current?: 'problems' | 'common' | 'cards';
+  page?: 'home' | 'problem' | 'basics' | 'card' | 'directory';
+  period?: Period;
+}
+const {
+  title, description = '从课件例题出发，分步复习人工智能数学方法。', current, page = 'directory', period,
+} = Astro.props;
+const navigation = [
+  ['problems', '/', '题库'],
+  ['common', '/common/', '基础速查'],
+  ['cards', '/cards/', '词典'],
+];
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-scope={period ?? 'pre'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="application-name" content="math4ai" />
-    <meta name="theme-color" content="#eef3f4" />
+    <meta name="theme-color" content="#f7f8fb" />
+    <link rel="icon" href={sitePath('/mark.svg')} type="image/svg+xml" />
     <title>{title} · math4ai</title>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('math4ai:v1:theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
   </head>
-  <body>
+  <body data-page={page} data-period={period}>
     <a class="skip" href="#main">跳到正文</a>
     <header class="site-header">
       <div class="shell header-row">
-        <a class="brand" href={sitePath('/')}>math4ai</a>
-        <nav aria-label="主导航">
-          <a href={sitePath('/')} aria-current={current === 'problems' ? 'page' : undefined}>题库</a>
-          <a href={sitePath('/common/')} aria-current={current === 'common' ? 'page' : undefined}>基础速查</a>
-          {!dictionaryInPage && <a href={sitePath('/cards/')} aria-current={current === 'cards' ? 'page' : undefined}>词典</a>}
+        <a class="brand" href={sitePath()} data-carry aria-label="math4ai 首页">
+          <img src={sitePath('/mark.svg')} alt="" width="34" height="34" />
+          <span>math<span>4</span>ai</span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          {navigation.map(([key, path, text]) => (
+            <a href={sitePath(path)} aria-current={current === key ? 'page' : undefined} data-carry>{text}</a>
+          ))}
         </nav>
+        <div class="scope-switch" role="group" aria-label="学习范围">
+          {Object.entries(scopes).map(([value, label]) => (
+            <button type="button" data-choose-scope={value} aria-pressed={value === (period ?? 'pre')}>{label}</button>
+          ))}
+        </div>
+        <button class="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+          <svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14a9 9 0 0 1-10.7-10.7A9 9 0 1 0 20.6 14Z" /></svg>
+          <svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" /></svg>
+        </button>
       </div>
     </header>
     <main id="main"><slot /></main>
   </body>
 </html>
+<script>
+  import { readFilters, scopeOf } from '../lib/review';
+  import { changeScope, snapshot, subscribe } from '../lib/review-url';
+
+  const root = document.documentElement;
+  const theme = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+  function showTheme() {
+    const dark = root.dataset.theme === 'dark';
+    const label = dark ? '切换浅色模式' : '切换深色模式';
+    theme.title = label;
+    theme.setAttribute('aria-label', label);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#151a25' : '#f7f8fb');
+  }
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('math4ai:v1:theme', root.dataset.theme); } catch {}
+    showTheme();
+  });
+  showTheme();
+
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-choose-scope]');
+  const links = document.querySelectorAll<HTMLAnchorElement>('a[data-carry]');
+  let previous = '';
+  function syncScope() {
+    const { scope } = readFilters(snapshot());
+    if (previous === scope) return;
+    previous = scope;
+    root.dataset.scope = scope;
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.chooseScope === scope)));
+    links.forEach(link => {
+      const url = new URL(link.href);
+      url.searchParams.set('scope', scope);
+      link.href = url.href;
+    });
+    document.dispatchEvent(new Event('math4ai:scope'));
+  }
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    const scope = scopeOf(tab.dataset.chooseScope ?? null);
+    if (scope) changeScope(scope);
+  }));
+  syncScope();
+  subscribe(syncScope);
+</script>

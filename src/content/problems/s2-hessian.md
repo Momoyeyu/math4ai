@@ -5,6 +5,7 @@ order: 20
 difficulty: 2
 source: 'S2 · PDF 第 24 页'
 summary: '先对 x、y、z 各求一次偏导，得到的三个式子分别负责矩阵的一行。'
+shortTitle: 从梯度到 Hessian 矩阵
 basics: [derivatives, linear-algebra]
 ---
 

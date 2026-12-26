@@ -5,6 +5,7 @@ order: 3
 difficulty: 1
 source: 'S3.4 · PDF 第 26、31 页'
 summary: '先写出转置。原矩阵乘转置时，看原矩阵的两行分别与谁做内积。'
+shortTitle: 手算行、列 Gram 矩阵
 basics: [linear-algebra, gradient-descent]
 ---
 

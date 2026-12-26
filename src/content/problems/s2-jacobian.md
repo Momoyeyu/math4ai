@@ -5,6 +5,7 @@ order: 50
 difficulty: 2
 source: 'S2 · PDF 第 50 页'
 summary: '先算外层对 u、v 的偏导，再把内层的系数排成三行两列。'
+shortTitle: 用 Jacobian 求复合函数偏导
 basics: [derivatives, linear-algebra]
 ---
 

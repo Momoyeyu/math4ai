@@ -5,6 +5,7 @@ order: 1
 difficulty: 2
 source: 'S3.4 · PDF 第 4、10 页（课件例解改编）'
 summary: '取左矩阵第一行，依次和右矩阵的每一列做内积。'
+shortTitle: 左乘和右乘的区别
 basics: [linear-algebra, gradient-descent]
 ---
 

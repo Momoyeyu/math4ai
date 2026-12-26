@@ -5,6 +5,7 @@ order: 10
 difficulty: 3
 source: 'S2 · PDF 第 10 页'
 summary: "先求内外两层偏导，再把每条路径的乘积相加。"
+shortTitle: 多元复合函数的偏导
 basics: [derivatives]
 ---
 

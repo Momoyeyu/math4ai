@@ -5,6 +5,7 @@ order: 60
 difficulty: 1
 source: 'S2 · PDF 第 54 页'
 summary: '先对第一个变量求导。只看含它的项，其余各项都当常数。'
+shortTitle: 线性函数的三个偏导
 basics: [derivatives]
 ---
 

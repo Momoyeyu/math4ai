@@ -5,6 +5,7 @@ order: 329
 difficulty: 5
 source: "S3.3 · PDF 第 8–9、30–38 页"
 summary: 先从投影最优性写单步界，再分别累加距离项和梯度平方项。
+shortTitle: AdaGrad 的遗憾界
 basics: ["derivatives", "gradient-descent"]
 ---
 

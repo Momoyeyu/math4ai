@@ -5,6 +5,7 @@ order: 2
 difficulty: 5
 source: 'S3.4 · PDF 第 13–14、29 页（课件例解改编）'
 summary: '先算第一步的行、列内积矩阵，分别加上单位阵。'
+shortTitle: Shampoo 两步手算
 basics: [linear-algebra, gradient-descent]
 ---
 

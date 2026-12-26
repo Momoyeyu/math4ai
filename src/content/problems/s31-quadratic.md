@@ -5,6 +5,7 @@ order: 301
 difficulty: 2
 source: "S3.1–3.2 · PDF 第 4、7、9、19 页；S3.3 · PDF 第 2 页"
 summary: '对两个坐标分别求偏导，把每次更新写成旧坐标乘一个数。'
+shortTitle: 二维梯度下降的步长
 basics: ["derivatives", "gradient-descent"]
 ---
 

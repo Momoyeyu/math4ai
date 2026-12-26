@@ -5,6 +5,7 @@ order: 110
 difficulty: 3
 source: 'S2 · PDF 第 110–112 页'
 summary: '每个方程配一个拉格朗日乘子。先对 w 求导，再把 w = Xλ 代回原方程。'
+shortTitle: 欠定方程的最小范数解
 basics: [linear-algebra, derivatives, least-squares]
 ---
 

@@ -5,6 +5,7 @@ order: 305
 difficulty: 3
 source: "S3.1–3.2 · PDF 第 13 页"
 summary: 先算 g₀ 和 m₁，再用上一步位置差消去动量。
+shortTitle: Heavy-ball 递推与首步损失
 basics: ["derivatives", "gradient-descent"]
 ---
 

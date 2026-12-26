@@ -2,6 +2,7 @@
 import { sitePath } from '../../lib/site-paths';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { referencePeriod } from '../../lib/reference';
 import { getKnowledgeCards } from '../../lib/catalog';
 
 export async function getStaticPaths() {
@@ -12,9 +13,9 @@ interface Props { card: CollectionEntry<'cards'> }
 const { card } = Astro.props;
 const { Content } = await render(card);
 ---
-<Base title={card.data.title} description={card.data.summary} current="cards">
+<Base title={card.data.title} description={card.data.summary} current="cards" page="card" period={referencePeriod(card.id, card.data.source)}>
   <div class="shell reading">
-    <div class="breadcrumbs"><a href={sitePath('/cards/')}><span aria-hidden="true">←</span> 词典</a></div>
+    <div class="breadcrumbs"><a data-carry href={sitePath('/cards/')}><span aria-hidden="true">←</span> 词典</a></div>
     <article class="article common-article">
       <header class="article-header">
         <h1>{card.data.title}</h1>
